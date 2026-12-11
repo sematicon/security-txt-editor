@@ -46,16 +46,20 @@ for the security model.
 
 ## Installation
 
-Download the archive for your platform from the
-[releases](https://github.com/sematicon/security-txt-editor/releases):
+Download version 1.0.0 for your platform, or pick another build from the
+[latest release](https://github.com/sematicon/security-txt-editor/releases/latest):
 
-| System | Asset |
+| System | Download |
 | --- | --- |
-| Windows (64-bit) | `security-txt-editor_<version>_windows_amd64_signed.zip` |
-| Windows on ARM | `security-txt-editor_<version>_windows_arm64_signed.zip` |
-| macOS (Apple silicon) | `security-txt-editor_<version>_darwin_arm64.tar.gz` |
-| macOS (Intel) | `security-txt-editor_<version>_darwin_amd64.tar.gz` |
-| Linux (64-bit) | `security-txt-editor_<version>_linux_amd64.tar.gz` |
+| Windows (64-bit), signed | [`security-txt-editor_1.0.0_windows_amd64_signed.zip`](https://github.com/sematicon/security-txt-editor/releases/download/v1.0.0/security-txt-editor_1.0.0_windows_amd64_signed.zip) |
+| Windows on ARM, signed | [`security-txt-editor_1.0.0_windows_arm64_signed.zip`](https://github.com/sematicon/security-txt-editor/releases/download/v1.0.0/security-txt-editor_1.0.0_windows_arm64_signed.zip) |
+| Windows (32-bit), signed | [`security-txt-editor_1.0.0_windows_386_signed.zip`](https://github.com/sematicon/security-txt-editor/releases/download/v1.0.0/security-txt-editor_1.0.0_windows_386_signed.zip) |
+| macOS (Apple silicon) | [`security-txt-editor_1.0.0_darwin_arm64.tar.gz`](https://github.com/sematicon/security-txt-editor/releases/download/v1.0.0/security-txt-editor_1.0.0_darwin_arm64.tar.gz) |
+| macOS (Intel) | [`security-txt-editor_1.0.0_darwin_amd64.tar.gz`](https://github.com/sematicon/security-txt-editor/releases/download/v1.0.0/security-txt-editor_1.0.0_darwin_amd64.tar.gz) |
+| Linux (64-bit) | [`security-txt-editor_1.0.0_linux_amd64.tar.gz`](https://github.com/sematicon/security-txt-editor/releases/download/v1.0.0/security-txt-editor_1.0.0_linux_amd64.tar.gz) |
+
+The Windows downloads contain an executable signed with sematicon AG's
+Authenticode certificate (see [Verifying a download](#verifying-a-download)).
 
 Builds for other platforms (32-bit ARM, RISC-V, BSD and more) are attached as
 well. Extract the archive and run `security-txt-editor` (Windows:
