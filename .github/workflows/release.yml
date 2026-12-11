@@ -47,7 +47,7 @@ jobs:
         # The archives built here are unsigned. The attestation proves that each
         # archive was built by this workflow from the tagged commit; verify
         # it with: gh attestation verify <archive> --repo <owner>/<repo>
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: |
             dist/*.zip
