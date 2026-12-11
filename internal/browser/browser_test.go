@@ -6,8 +6,10 @@ package browser
 import (
 	"errors"
 	"os"
+	"os/exec"
 	"slices"
 	"testing"
+	"time"
 )
 
 // stub replaces the platform and the process launcher for one test and
@@ -81,14 +83,24 @@ func TestCommandForPlatform(t *testing.T) {
 }
 
 // TestStart runs the real launcher with the test binary itself (which
-// exits immediately without running tests) and with a missing program.
+// exits immediately without running tests) and with a missing program,
+// and checks that the started child is reaped.
 func TestStart(t *testing.T) {
 	exe, err := os.Executable()
 	if err != nil {
 		t.Fatal(err)
 	}
+	reaped := make(chan struct{})
+	origReap := reap
+	t.Cleanup(func() { reap = origReap })
+	reap = func(c *exec.Cmd) { origReap(c); close(reaped) }
 	if err := start(exe, "-test.run=^$"); err != nil {
-		t.Errorf("start: %v", err)
+		t.Fatalf("start: %v", err)
+	}
+	select {
+	case <-reaped:
+	case <-time.After(30 * time.Second):
+		t.Fatal("the started process was not reaped")
 	}
 	if err := start(exe + ".does-not-exist"); err == nil {
 		t.Error("starting a missing program should fail")

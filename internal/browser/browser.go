@@ -22,9 +22,11 @@ var (
 		if err := c.Start(); err != nil {
 			return err
 		}
-		go func() { _ = c.Wait() }()
+		go reap(c)
 		return nil
 	}
+	// reap waits for a launched child to exit.
+	reap = func(c *exec.Cmd) { _ = c.Wait() }
 )
 
 // Open launches the default browser for rawURL. Only http and https URLs
