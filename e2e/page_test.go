@@ -199,6 +199,15 @@ func (p *Page) wait(cond, what string) {
 	}
 }
 
+// reload reloads the page and waits until the new page has replaced the old
+// one and shows the editor. location.reload() returns before navigation
+// starts, so waiting for the editor alone could still see the old page.
+func (p *Page) reload() {
+	p.t.Helper()
+	p.js(`window.__stxBeforeReload = true; location.reload(); true`, nil)
+	p.wait(`!window.__stxBeforeReload && document.querySelectorAll(".field-card").length > 0`, "reload")
+}
+
 func (p *Page) visibleText() string {
 	var s string
 	_ = chromedp.Run(p.ctx, chromedp.Evaluate(`document.querySelector("main")?.innerText || ""`, &s))

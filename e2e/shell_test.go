@@ -74,8 +74,7 @@ func TestTheme(t *testing.T) {
 	if after == before {
 		t.Fatalf("theme did not change (%s)", before)
 	}
-	p.js(`location.reload(); true`, nil)
-	p.wait(`document.querySelectorAll(".field-card").length > 0`, "reload")
+	p.reload()
 	if got := p.str(`document.documentElement.dataset.theme`); got != after {
 		t.Errorf("theme not kept after reload: %s, want %s", got, after)
 	}
@@ -85,8 +84,7 @@ func TestDraftSurvivesReload(t *testing.T) {
 	p := open(t, Options{})
 	p.setCard("Contact", 0, "mailto:draft@example.org")
 	p.waitDoc("draft@example.org")
-	p.js(`location.reload(); true`, nil)
-	p.wait(`document.querySelectorAll(".field-card").length > 0`, "reload")
+	p.reload()
 	p.waitDoc("draft@example.org")
 }
 
@@ -159,8 +157,7 @@ func TestWelcome(t *testing.T) {
 	p.closeDialogs()
 
 	// "Do not show again" is remembered.
-	p.js(`location.reload(); true`, nil)
-	p.wait(`document.querySelectorAll(".field-card").length > 0`, "reload")
+	p.reload()
 	p.settle()
 	if p.bool(`!!document.querySelector("dialog.welcome[open]")`) {
 		t.Error("welcome shown again after it was dismissed")
