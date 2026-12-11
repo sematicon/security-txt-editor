@@ -42,6 +42,9 @@ jobs:
           cache-dependency-path: |
             go.sum
             e2e/go.sum
+      - name: Allow Chrome's sandbox on Ubuntu 24.04 (AppArmor userns restriction)
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Test every view, button and dialog in headless Chrome
         run: go run ./tools/make e2e
 

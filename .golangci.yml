@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 sematicon AG
+
+version: "2"
+
+linters:
+  exclusions:
+    # Don't flag unchecked fmt.Fprint*, Close and os.RemoveAll calls.
+    presets:
+      - std-error-handling
