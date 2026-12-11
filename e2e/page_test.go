@@ -246,11 +246,18 @@ func (p *Page) click(sel string) {
 }
 
 // press clicks the visible control in scope whose text or label is label.
+// It waits for the control to appear, since slow CI runners may still be
+// rendering when the test gets there.
 func (p *Page) press(scope, label string) {
 	p.t.Helper()
-	if !p.bool(fmt.Sprintf(`(() => { const e = %s(%s, %s); if (!e) return false;
-		e.scrollIntoView({block: "center"}); e.click(); return true })()`, findControl, q(scope), q(label))) {
-		p.t.Fatalf("no control %q in %s\nvisible text: %.600s", label, scope, p.visibleText())
+	click := fmt.Sprintf(`(() => { const e = %s(%s, %s); if (!e) return false;
+		e.scrollIntoView({block: "center"}); e.click(); return true })()`, findControl, q(scope), q(label))
+	deadline := time.Now().Add(timeout)
+	for !p.bool(click) {
+		if time.Now().After(deadline) {
+			p.t.Fatalf("no control %q in %s\nvisible text: %.600s", label, scope, p.visibleText())
+		}
+		time.Sleep(80 * time.Millisecond)
 	}
 	p.settle()
 }
