@@ -1,0 +1,122 @@
+{
+  "title": "Veröffentlichte security.txt prüfen",
+  "lead": "Prüfen Sie die Datei genau so, wie Ihr Webserver sie ausliefert: HTTPS, Content-Type, Speicherort, Ablaufdatum, RFC-9116-Konformität, Canonical und die OpenPGP-Signatur. Funktioniert für Produktivseiten, eigene Pfade und Testserver.",
+  "target": {
+    "label": "Zu prüfende Domain oder URL",
+    "placeholder": "example.com oder https://example.com/.well-known/security.txt",
+    "button": "Jetzt prüfen",
+    "fromCanonical": "Aus Ihren Canonical-Feldern:",
+    "empty": "Bitte zuerst eine Domain oder URL eingeben."
+  },
+  "modes": {
+    "domain": "Domain – prüft /.well-known/security.txt, danach den alten Pfad /security.txt",
+    "site": "Website-URL – wie eine Domain, nur mit ausdrücklichem Schema",
+    "custom": "Exakte URL – prüft genau diesen Ort, z. B. einen eigenen Pfad",
+    "local": "Staging- oder Testserver – reines http ist zum Testen erlaubt, wird aber markiert: RFC 9116 verlangt HTTPS"
+  },
+  "options": {
+    "fetchKey": "Signatur mit dem Schlüssel aus dem Encryption-Feld prüfen",
+    "fetchKeyHint": "Lädt den öffentlichen Schlüssel von der https-URL in der Datei. Zu Ihrer Sicherheit werden dabei nur öffentliche Internetadressen kontaktiert.",
+    "customKey": "Stattdessen einen bestimmten öffentlichen Schlüssel verwenden",
+    "keyLabel": "Öffentlicher Schlüssel (ASCII-Armor)",
+    "keyPlaceholder": "-----BEGIN PGP PUBLIC KEY BLOCK-----",
+    "keyHint": "Wenn gesetzt, wird dieser Schlüssel für die Signaturprüfung verwendet und die Encryption-URL nicht heruntergeladen."
+  },
+  "pending": "{target} wird abgerufen …",
+  "empty": {
+    "title": "Noch keine Prüfung durchgeführt",
+    "text": "Geben Sie oben Ihre Domain ein. Der Bericht zeigt, was Sicherheitsforschende und automatische Scanner sehen, wenn sie Ihre security.txt suchen."
+  },
+  "overall": {
+    "pass": {
+      "title": "Alle Prüfungen bestanden",
+      "text": "Die Datei ist erreichbar, korrekt ausgeliefert, gültig und vertrauenswürdig."
+    },
+    "warn": {
+      "title": "Erreichbar, mit Warnungen",
+      "text": "Die Datei funktioniert, erfüllt aber nicht alle Empfehlungen von RFC 9116. Prüfen Sie die gelb markierten Punkte."
+    },
+    "fail": {
+      "title": "Probleme gefunden",
+      "text": "Sicherheitsforschende finden diese Datei möglicherweise nicht oder vertrauen ihr nicht. Beheben Sie die rot markierten Punkte und prüfen Sie erneut."
+    }
+  },
+  "checkedAt": "geprüft am {date}",
+  "facts": {
+    "http": "HTTP-Status",
+    "noResponse": "keine Antwort",
+    "tls": "Transport",
+    "noTls": "kein TLS",
+    "encrypted": "verschlüsselte Verbindung",
+    "unencrypted": "unverschlüsselt (http)",
+    "expires": "Gültig für",
+    "noExpires": "kein gültiges Expires-Feld",
+    "expired": "abgelaufen",
+    "days": "{days} Tage",
+    "signature": "Signatur"
+  },
+  "signature": {
+    "valid": "gültig",
+    "invalid": "ungültig",
+    "unverified": "nicht geprüft",
+    "none": "nicht signiert",
+    "noneHint": "Signieren wird empfohlen"
+  },
+  "checklist": {
+    "title": "Prüfpunkte",
+    "count": "{count} Prüfungen"
+  },
+  "findings": {
+    "title": "Inhaltliche Befunde nach RFC 9116",
+    "noContent": "Es konnte kein Inhalt analysiert werden.",
+    "none": "Der Inhalt ist vollständig RFC-9116-konform.",
+    "line": "Zeile {line}"
+  },
+  "details": {
+    "title": "Details der Anfrage",
+    "target": "Eingabe",
+    "tried": "Abgefragte URLs",
+    "redirects": "Weiterleitungen",
+    "noRedirects": "keine",
+    "key": "Schlüssel geladen von"
+  },
+  "raw": {
+    "title": "Ausgelieferte Datei",
+    "hint": "Das ist exakt der Inhalt, den Ihr Server geliefert hat. Öffnen Sie ihn im Editor, um ihn zu korrigieren oder zu erneuern.",
+    "opened": "Die ausgelieferte Datei wurde in den Editor geladen"
+  },
+  "results": {
+    "unreachable": "{url} konnte nicht abgerufen werden: {error}",
+    "status": "Der Server antwortete mit HTTP {status} für {url} – erwartet wird 200.",
+    "https": "Über HTTPS ausgeliefert ({tls}).",
+    "http": "Über unverschlüsseltes HTTP ausgeliefert. RFC 9116 verlangt HTTPS – nur auf einem Testserver akzeptabel.",
+    "content-type": "Der Content-Type ist „{type}“; erforderlich ist text/plain.",
+    "content-type_ok": "Der Content-Type ist text/plain.",
+    "charset": "Der Zeichensatz ist „{charset}“; er muss utf-8 sein (text/plain; charset=utf-8).",
+    "redirect": "{count} Weiterleitung(en) wurden verfolgt.",
+    "redirect_cross-host": "Eine Weiterleitung verlässt den ursprünglichen Host ({from} → {to}). Das kann bei Forschenden Misstrauen wecken.",
+    "location_well-known": "Am Standardort /.well-known/security.txt gefunden.",
+    "location_legacy": "Nur am alten Ort /security.txt gefunden. Veröffentlichen Sie sie zusätzlich unter /.well-known/.",
+    "location_custom": "Am eigenen Ort {path} gefunden. Clients suchen standardmäßig nur unter /.well-known/security.txt.",
+    "truncated": "Die Datei ist größer als {limit} Bytes und wurde nicht analysiert.",
+    "parse": "Die Datei konnte nicht gelesen werden: {error}",
+    "rfc_ok": "Der Inhalt ist RFC-9116-konform.",
+    "rfc_errors": "{count} RFC-9116-Fehler im Inhalt – siehe Befunde.",
+    "rfc_warnings": "{count} RFC-9116-Warnung(en) im Inhalt – siehe Befunde.",
+    "expires_ok": "Gültig bis {date} (noch {days} Tage).",
+    "expires_soon": "Läuft am {date} ab – nur noch {days} Tage. Erneuern Sie sie jetzt.",
+    "expires_past": "Am {date} abgelaufen. Die Datei muss als veraltet behandelt werden.",
+    "canonical_match": "Die abgerufene URL ist in einem Canonical-Feld aufgeführt.",
+    "canonical_mismatch": "Die abgerufene URL {url} ist in keinem Canonical-Feld aufgeführt.",
+    "canonical_none": "Kein Canonical-Feld – fügen Sie eines hinzu, besonders bei signierten Dateien.",
+    "signature_none": "Die Datei ist nicht signiert. Eine OpenPGP-Signatur belegt ihre Echtheit.",
+    "signature_valid": "Gültige OpenPGP-Signatur von {fingerprint} ({date}).",
+    "signature_invalid": "Die Signatur ist UNGÜLTIG: {error}",
+    "signature_unverified": "Signiert mit Schlüssel {keyId}, aber es war kein passender öffentlicher Schlüssel zur Prüfung verfügbar.",
+    "signature_extra-data": "Es gibt Inhalt außerhalb des signierten Blocks. Er ist nicht durch die Signatur geschützt.",
+    "key_fetch-failed": "Der Schlüssel konnte nicht von {url} geladen werden: {error}",
+    "links_ok": "Alle {total} verlinkten Ressourcen sind erreichbar und gültig.",
+    "links_warn": "{count} von {total} verlinkten Ressourcen haben Warnungen.",
+    "links_failed": "{count} von {total} verlinkten Ressourcen sind nicht erreichbar oder ungültig."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Linked resources",
+  "intro": "Checks that every address in the file works: web pages respond, the Encryption key is a valid public key, the CSAF metadata is well-formed and every Canonical URL serves this security.txt.",
+  "none": "No links to check — mailto: and tel: contacts are not tested.",
+  "summary": "{ok} of {total} links OK",
+  "codes": {
+    "ok": "Reachable (HTTP {status}).",
+    "http": "The server answered HTTP {status}.",
+    "unreachable": "Not reachable: {error}",
+    "skipped": "Not checked.",
+    "key": {
+      "ok": "Valid public key {algorithm}, fingerprint {fingerprint}, expires {expires}.",
+      "invalid": "No valid OpenPGP key found ({error}).",
+      "expired": "The key expired on {expires}.",
+      "expiring": "The key expires soon ({expires}) — extend or replace it.",
+      "private": "Danger: this URL publishes a private key. Remove it immediately and revoke the key.",
+      "no-encryption": "The key has no valid encryption subkey — researchers cannot encrypt to it.",
+      "keyserver": "Found on keys.openpgp.org: {algorithm}, expires {expires}.",
+      "not-found": "The fingerprint is not published on keys.openpgp.org."
+    },
+    "csaf": {
+      "ok": "Valid CSAF 2.0 provider metadata ({role}, {publisher}).",
+      "json": "The file is not valid JSON.",
+      "missing": "Required CSAF properties are missing: {fields}.",
+      "version": "metadata_version is \"{version}\", expected 2.0.",
+      "canonical": "canonical_url in the metadata points elsewhere: {canonical}.",
+      "content-type": "Served as \"{type}\" instead of application/json."
+    },
+    "canonical": {
+      "ok": "The security.txt is online at this address and matches the editor.",
+      "differs": "A security.txt is online here, but it differs from the editor's version — deploy the new file.",
+      "not-securitytxt": "This address does not serve a valid security.txt."
+    }
+  }
+}

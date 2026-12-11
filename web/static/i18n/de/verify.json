@@ -1,0 +1,49 @@
+{
+  "title": "Signatur verifizieren",
+  "lead": "Prüfen Sie eine signierte security.txt so, wie es Sicherheitsforschende tun würden: Ist die Signatur gültig, stammt sie vom erwarteten Schlüssel und entspricht der Inhalt RFC 9116?",
+  "input": {
+    "text": "Signierte security.txt",
+    "textPh": "-----BEGIN PGP SIGNED MESSAGE-----\nHash: SHA512\n\nContact: mailto:security@example.com\n…",
+    "textHint": "Fügen Sie die vollständige Datei inklusive der BEGIN/END-Zeilen ein oder laden Sie sie von der Festplatte.",
+    "key": "Öffentlicher Schlüssel",
+    "keyPh": "-----BEGIN PGP PUBLIC KEY BLOCK-----\n…\n-----END PGP PUBLIC KEY BLOCK-----",
+    "keyHint": "In der Regel der Schlüssel, auf den das Encryption-Feld verweist. Es wird nur der öffentliche Schlüssel benötigt.",
+    "load": "Datei laden",
+    "useSigned": "Zuletzt signierte Datei verwenden",
+    "useKey": "Aktuellen Schlüssel verwenden"
+  },
+  "run": "Signatur verifizieren",
+  "privacy": "Die Prüfung läuft lokal; es wird nichts hochgeladen.",
+  "result": {
+    "valid": "Signatur gültig",
+    "validText": "Die Datei wurde mit dem angegebenen Schlüssel signiert und seitdem nicht verändert.",
+    "invalid": "Signatur NICHT gültig",
+    "invalidText": "Die Signatur konnte mit dem angegebenen Schlüssel nicht bestätigt werden.",
+    "signer": "Unterzeichner",
+    "fingerprint": "Fingerabdruck",
+    "keyId": "Schlüssel-ID",
+    "signedAt": "Signiert am",
+    "hash": "Hash-Algorithmus"
+  },
+  "reasons": {
+    "unknownKey": "Die Datei wurde mit dem Schlüssel {keyId} signiert – nicht mit dem angegebenen. Prüfen Sie, ob Sie den Signaturschlüssel des Herausgebers angegeben haben.",
+    "modified": "Der Inhalt wurde nach dem Signieren verändert. Schon ein einziges geändertes Zeichen macht die Signatur ungültig.",
+    "expired": "Der Signaturschlüssel oder die Signatur ist abgelaufen."
+  },
+  "warnings": {
+    "trailing": "Nach dem Signaturblock folgt weiterer Inhalt. Dieser ist NICHT durch die Signatur geschützt und könnte von Dritten ergänzt worden sein.",
+    "leading": "Vor der signierten Nachricht steht weiterer Inhalt. Dieser ist NICHT durch die Signatur geschützt."
+  },
+  "severity": { "error": "Fehler", "warning": "Warnung", "info": "Hinweis" },
+  "findings": {
+    "title": "Befunde nach RFC 9116",
+    "none": "Keine Beanstandungen – der Inhalt entspricht RFC 9116.",
+    "line": "Zeile {line}:",
+    "content": "Geprüften Inhalt anzeigen"
+  },
+  "errors": {
+    "noText": "Bitte zuerst eine signierte security.txt einfügen oder laden.",
+    "noKey": "Bitte zuerst den öffentlichen Schlüssel einfügen oder laden."
+  },
+  "loaded": "Inhalt in den Editor übernommen."
+}

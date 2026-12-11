@@ -1,0 +1,35 @@
+{
+  "title": "Verlinkte Ressourcen",
+  "intro": "Prüft, ob jede Adresse in der Datei funktioniert: Webseiten antworten, der Encryption-Schlüssel ist ein gültiger öffentlicher Schlüssel, die CSAF-Metadaten sind korrekt und jede Canonical-URL liefert diese security.txt aus.",
+  "none": "Keine Links zu prüfen – mailto:- und tel:-Kontakte werden nicht getestet.",
+  "summary": "{ok} von {total} Links in Ordnung",
+  "codes": {
+    "ok": "Erreichbar (HTTP {status}).",
+    "http": "Der Server antwortete mit HTTP {status}.",
+    "unreachable": "Nicht erreichbar: {error}",
+    "skipped": "Nicht geprüft.",
+    "key": {
+      "ok": "Gültiger öffentlicher Schlüssel {algorithm}, Fingerabdruck {fingerprint}, gültig bis {expires}.",
+      "invalid": "Kein gültiger OpenPGP-Schlüssel gefunden ({error}).",
+      "expired": "Der Schlüssel ist am {expires} abgelaufen.",
+      "expiring": "Der Schlüssel läuft bald ab ({expires}) – verlängern oder ersetzen Sie ihn.",
+      "private": "ACHTUNG: Unter dieser URL liegt ein PRIVATER Schlüssel! Entfernen Sie ihn sofort und widerrufen Sie den Schlüssel.",
+      "no-encryption": "Der Schlüssel hat keinen gültigen Verschlüsselungs-Unterschlüssel – Forschende können nicht verschlüsseln.",
+      "keyserver": "Auf keys.openpgp.org gefunden: {algorithm}, gültig bis {expires}.",
+      "not-found": "Der Fingerabdruck ist auf keys.openpgp.org nicht veröffentlicht."
+    },
+    "csaf": {
+      "ok": "Gültige CSAF-2.0-Provider-Metadaten ({role}, {publisher}).",
+      "json": "Die Datei ist kein gültiges JSON.",
+      "missing": "Pflichtangaben für CSAF fehlen: {fields}.",
+      "version": "metadata_version ist „{version}“, erwartet wird 2.0.",
+      "canonical": "canonical_url in den Metadaten zeigt woandershin: {canonical}.",
+      "content-type": "Ausgeliefert als „{type}“ statt application/json."
+    },
+    "canonical": {
+      "ok": "Die security.txt ist unter dieser Adresse online und entspricht dem Editor.",
+      "differs": "Hier ist eine security.txt online, sie weicht aber von der Version im Editor ab – veröffentlichen Sie die neue Datei.",
+      "not-securitytxt": "Unter dieser Adresse liegt keine gültige security.txt."
+    }
+  }
+}

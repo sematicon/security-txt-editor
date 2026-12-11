@@ -1,0 +1,45 @@
+{
+  "readRfc": "RFC 9116 lesen",
+  "field": { "details": "Bedeutung", "examples": "Beispiele", "tips": "Gute Praxis" },
+  "shortcuts": { "title": "Tastenkürzel", "undo": "Letzte Änderung rückgängig machen", "redo": "Wiederholen", "save": "Aktuelle security.txt herunterladen", "close": "Diesen Bereich schließen" },
+  "topics": {
+    "editor": {
+      "title": "security.txt bearbeiten",
+      "sections": [
+        { "h": "Was ist security.txt?", "p": "Eine kleine Textdatei unter https://ihre-domain/.well-known/security.txt, die Sicherheitsforschenden erklärt, wie sie Ihnen Schwachstellen melden können. Sie ist in RFC 9116 standardisiert und wird von Forschenden, Kunden, Auditoren und zunehmend von Regulierern erwartet (z. B. NIS2, EU Cyber Resilience Act)." },
+        { "h": "Pflichtfelder und optionale Felder", "list": ["Contact (mindestens einmal) und Expires (genau einmal) sind Pflichtfelder.", "Alles andere ist optional, aber empfohlen: Encryption, Policy, Canonical, Preferred-Languages, Acknowledgments, Hiring und CSAF.", "Kommentare (Zeilen mit #) werden von Maschinen ignoriert und helfen menschlichen Lesern."] },
+        { "h": "So hilft der Editor", "list": ["Jedes Feld zeigt eine kurze Erklärung; die Schaltfläche ? öffnet die ausführliche Erklärung.", "Beispiel-Chips fügen mit einem Klick einen gültigen Beispielwert ein.", "Das Dokument rechts wird live geprüft; ein Klick auf einen Befund springt zum Feld.", "Mit „Quelltext“ bearbeiten Sie den Rohtext oder fügen eine vorhandene Datei ein.", "Ihr Entwurf wird automatisch in diesem Browser gespeichert. Schlüssel werden nie gespeichert."] }
+      ]
+    },
+    "sign": {
+      "title": "Signieren mit OpenPGP",
+      "sections": [
+        { "h": "Warum signieren?", "p": "Eine Signatur beweist, dass die Datei wirklich von Ihnen stammt und nicht verändert wurde. Leser prüfen sie mit Ihrem öffentlichen Schlüssel. RFC 9116 empfiehlt eine OpenPGP-Klartextsignatur – die Datei bleibt für Menschen lesbar." },
+        { "h": "Schlüssel", "list": ["Erstellen Sie einen neuen Schlüssel (Ed25519 ist modern und kompakt) oder verwenden Sie einen vorhandenen privaten Schlüssel, z. B. aus GnuPG exportiert mit gpg --export-secret-keys --armor.", "Der private Schlüssel ist immer durch Ihre Passphrase geschützt und wird nur im Arbeitsspeicher gehalten, solange diese Seite geöffnet ist.", "Laden Sie den privaten Schlüssel herunter und sichern Sie ihn in einem Passwort-Manager. Veröffentlichen Sie nur den öffentlichen Schlüssel."] },
+        { "h": "Die Reihenfolge zählt", "p": "Signieren Sie zuletzt: Jede spätere Änderung – selbst an einem Kommentar – macht die Signatur ungültig. Der Editor warnt Sie, wenn sich das Dokument nach dem Signieren geändert hat." }
+      ]
+    },
+    "verify": {
+      "title": "Signierte Datei prüfen",
+      "sections": [
+        { "h": "Was geprüft wird", "list": ["Ob die Signatur exakt zum Inhalt passt.", "Mit welchem Schlüssel und wann signiert wurde.", "Ob Inhalt außerhalb des signierten Blocks existiert (er wäre nicht geschützt)."] },
+        { "h": "Kommandozeile", "p": "Jeder kann Ihre Datei mit GnuPG prüfen: Importieren Sie den öffentlichen Schlüssel mit gpg --import key.asc und führen Sie dann gpg --verify security.txt aus." }
+      ]
+    },
+    "online": {
+      "title": "Veröffentlichte Datei prüfen",
+      "sections": [
+        { "h": "Was Sie eingeben können", "list": ["Eine Domain wie example.com – geprüft werden /.well-known/security.txt und danach /security.txt.", "Eine exakte URL für eigene Speicherorte, z. B. https://example.com/dateien/security.txt.", "Einen Testserver wie http://localhost:8080 – unverschlüsseltes HTTP ist zum Testen erlaubt, wird aber markiert."] },
+        { "h": "Was geprüft wird", "list": ["HTTPS, Statuscode, Weiterleitungen und der Content-Type text/plain; charset=utf-8.", "RFC-9116-Konformität des Inhalts, Ablaufdatum und Übereinstimmung mit Canonical.", "Die OpenPGP-Signatur – mit dem Schlüssel aus dem Encryption-Feld oder einem von Ihnen angegebenen Schlüssel."] },
+        { "h": "Datenschutz und Sicherheit", "p": "Die Prüfung läuft von diesem Rechner aus. Schlüssel, auf die eine abgerufene Datei verweist, werden nur von öffentlichen HTTPS-Adressen geladen – niemals aus Ihrem internen Netz." }
+      ]
+    },
+    "publish": {
+      "title": "Auf dem Webserver veröffentlichen",
+      "sections": [
+        { "h": "Anforderungen", "list": ["Datei unter /.well-known/security.txt per HTTPS ausliefern.", "Content-Type: text/plain; charset=utf-8 senden.", "Optional /security.txt auf den Well-Known-Pfad umleiten.", "Den öffentlichen Schlüssel unter der URL aus dem Encryption-Feld veröffentlichen."] },
+        { "h": "Paket", "p": "Das ZIP-Paket enthält die Datei, Ihren öffentlichen Schlüssel, Konfigurationen für gängige Webserver und eine Integrationsanleitung auf Deutsch und Englisch." }
+      ]
+    }
+  }
+}

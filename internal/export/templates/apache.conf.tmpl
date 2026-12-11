@@ -1,0 +1,23 @@
+# security.txt (RFC 9116) for {{.Domain}} — Apache httpd 2.4
+# Copy security.txt to {{.Webroot}}/.well-known/security.txt and add this to
+# the <VirtualHost *:443> of {{.Domain}}.
+# Requires mod_alias and mod_headers. Test with: apachectl configtest
+
+<Location "/.well-known/security.txt">
+    ForceType text/plain
+    AddDefaultCharset UTF-8
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Cache-Control "public, max-age=86400"
+</Location>
+
+# Legacy location: permanently redirect to the well-known URI (RFC 9116 §3).
+RedirectMatch 301 ^/security\.txt$ /.well-known/security.txt
+{{- if .KeyFile}}
+
+<Location "/{{.KeyFile}}">
+    ForceType application/pgp-keys
+</Location>
+{{- end}}
+
+# Note: rules such as "RedirectMatch 404 /\..*" that hide dot-directories
+# also block /.well-known/ — add an exception if you use one.

@@ -1,0 +1,27 @@
+# security.txt (RFC 9116) for {{.Domain}} — nginx
+# Copy security.txt to {{.Webroot}}/.well-known/security.txt and add the
+# following blocks inside the HTTPS server { } block of {{.Domain}}.
+# Test with: nginx -t && systemctl reload nginx
+
+location = /.well-known/security.txt {
+    root {{.Webroot}};
+    types { }
+    default_type "text/plain; charset=utf-8";
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Cache-Control "public, max-age=86400" always;
+    try_files $uri =404;
+}
+
+# Legacy location: permanently redirect to the well-known URI (RFC 9116 §3).
+location = /security.txt {
+    return 301 https://$host/.well-known/security.txt;
+}
+{{- if .KeyFile}}
+
+# Public OpenPGP key referenced by the Encryption field.
+location = /{{.KeyFile}} {
+    root {{.Webroot}};
+    types { }
+    default_type "application/pgp-keys";
+}
+{{- end}}

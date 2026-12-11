@@ -1,0 +1,122 @@
+{
+  "title": "Check a live security.txt",
+  "lead": "Test the file exactly as your web server delivers it: HTTPS, Content-Type, location, expiry, RFC 9116 compliance, Canonical and the OpenPGP signature. Works for production sites, custom paths and staging servers.",
+  "target": {
+    "label": "Domain or URL to check",
+    "placeholder": "example.com or https://example.com/.well-known/security.txt",
+    "button": "Check now",
+    "fromCanonical": "From your Canonical fields:",
+    "empty": "Enter a domain or URL first."
+  },
+  "modes": {
+    "domain": "Domain — tries /.well-known/security.txt, then the legacy /security.txt",
+    "site": "Site URL — same as a domain, with an explicit scheme",
+    "custom": "Exact URL — checks precisely this location, e.g. a custom path",
+    "local": "Staging or test server — plain HTTP is allowed for testing, but flagged: RFC 9116 requires HTTPS"
+  },
+  "options": {
+    "fetchKey": "Verify the signature with the key from the Encryption field",
+    "fetchKeyHint": "Downloads the public key from the HTTPS URL in the file. For your safety, only public internet addresses are contacted.",
+    "customKey": "Use a specific public key instead",
+    "keyLabel": "Armored public key",
+    "keyPlaceholder": "-----BEGIN PGP PUBLIC KEY BLOCK-----",
+    "keyHint": "If set, this key is used for the signature check and the Encryption URL is not downloaded."
+  },
+  "pending": "Fetching {target}…",
+  "empty": {
+    "title": "No check run yet",
+    "text": "Enter your domain above. The report shows what researchers and automated scanners will see when they look for your security.txt."
+  },
+  "overall": {
+    "pass": {
+      "title": "All checks passed",
+      "text": "The file is reachable, correctly delivered, valid and trustworthy."
+    },
+    "warn": {
+      "title": "Reachable, with warnings",
+      "text": "The file works, but some RFC 9116 recommendations are not met. Review the items marked in amber."
+    },
+    "fail": {
+      "title": "Problems found",
+      "text": "Researchers may not find or trust this file. Fix the items marked in red and check again."
+    }
+  },
+  "checkedAt": "checked {date}",
+  "facts": {
+    "http": "HTTP status",
+    "noResponse": "no response",
+    "tls": "Transport",
+    "noTls": "no TLS",
+    "encrypted": "encrypted connection",
+    "unencrypted": "unencrypted (http)",
+    "expires": "Valid for",
+    "noExpires": "no valid Expires field",
+    "expired": "expired",
+    "days": "{days} days",
+    "signature": "Signature"
+  },
+  "signature": {
+    "valid": "valid",
+    "invalid": "invalid",
+    "unverified": "not verified",
+    "none": "not signed",
+    "noneHint": "signing is recommended"
+  },
+  "checklist": {
+    "title": "Checks",
+    "count": "{count} checks"
+  },
+  "findings": {
+    "title": "RFC 9116 content findings",
+    "noContent": "No content could be analyzed.",
+    "none": "The content is fully RFC 9116 compliant.",
+    "line": "line {line}"
+  },
+  "details": {
+    "title": "Request details",
+    "target": "Input",
+    "tried": "Requested URLs",
+    "redirects": "Redirects",
+    "noRedirects": "none",
+    "key": "Key fetched from"
+  },
+  "raw": {
+    "title": "File as served",
+    "hint": "This is the exact content your server delivered. Open it in the editor to fix or renew it.",
+    "opened": "Loaded the served file into the editor"
+  },
+  "results": {
+    "unreachable": "Could not fetch {url}: {error}",
+    "status": "The server answered HTTP {status} for {url} — expected 200.",
+    "https": "Delivered over HTTPS ({tls}).",
+    "http": "Delivered over plain HTTP. RFC 9116 requires HTTPS — only acceptable on a test server.",
+    "content-type": "Content-Type is \"{type}\"; it must be text/plain.",
+    "content-type_ok": "Content-Type is text/plain.",
+    "charset": "Charset is \"{charset}\"; it must be utf-8 (text/plain; charset=utf-8).",
+    "redirect": "{count} redirect(s) were followed.",
+    "redirect_cross-host": "A redirect leaves the original host ({from} → {to}). Researchers may distrust this.",
+    "location_well-known": "Found at the standard location /.well-known/security.txt.",
+    "location_legacy": "Found only at the legacy location /security.txt. Publish it under /.well-known/ as well.",
+    "location_custom": "Found at the custom location {path}. Clients only look under /.well-known/security.txt by default.",
+    "truncated": "The file is larger than {limit} bytes and was not analyzed.",
+    "parse": "The file could not be parsed: {error}",
+    "rfc_ok": "The content is RFC 9116 compliant.",
+    "rfc_errors": "{count} RFC 9116 error(s) in the content — see the findings.",
+    "rfc_warnings": "{count} RFC 9116 warning(s) in the content — see the findings.",
+    "expires_ok": "Valid until {date} ({days} days left).",
+    "expires_soon": "Expires on {date} — only {days} days left. Renew it now.",
+    "expires_past": "Expired on {date}. Consumers must treat the file as stale.",
+    "canonical_match": "The fetched URL is listed in a Canonical field.",
+    "canonical_mismatch": "The fetched URL {url} is not listed in any Canonical field.",
+    "canonical_none": "No Canonical field — add one, especially for signed files.",
+    "signature_none": "The file is not signed. An OpenPGP signature proves its authenticity.",
+    "signature_valid": "Valid OpenPGP signature by {fingerprint} ({date}).",
+    "signature_invalid": "The signature is invalid: {error}",
+    "signature_unverified": "Signed by key {keyId}, but no matching public key was available to verify it.",
+    "signature_extra-data": "There is content outside the signed block. It is not protected by the signature.",
+    "key_fetch-failed": "Could not download the key from {url}: {error}",
+    "links_ok": "All {total} linked resources are reachable and valid.",
+    "links_warn": "{count} of {total} linked resources have warnings.",
+    "links_failed": "{count} of {total} linked resources are unavailable or invalid."
+  }
+}

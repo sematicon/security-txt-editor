@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2026 sematicon AG
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write     # create the release
+  id-token: write     # sign the build provenance (Sigstore, keyless)
+  attestations: write # store the attestation with the repository
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for a manually published release
+        # Releases can also be built and signed on a maintainer's machine and
+        # uploaded by hand (see CONTRIBUTING.md). Then there is nothing to do.
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists; skipping the build."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.existing.outputs.skip != 'true'
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        if: steps.existing.outputs.skip != 'true'
+        with:
+          go-version-file: go.mod
+      - name: Test and build all platforms
+        if: steps.existing.outputs.skip != 'true'
+        run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          go run ./tools/make prod
+        env:
+          VERSION: ${{ github.ref_name }}
+      - name: Attest build provenance
+        if: steps.existing.outputs.skip != 'true'
+        # The archives built here are unsigned. The attestation proves that each
+        # archive was built by this workflow from the tagged commit; verify
+        # it with: gh attestation verify <archive> --repo <owner>/<repo>
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/*.zip
+            dist/*.tar.gz
+      - name: Create draft release
+        if: steps.existing.outputs.skip != 'true'
+        # A draft, so a maintainer can add the Authenticode-signed Windows
+        # archives (make sign, see CONTRIBUTING.md) before publishing.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --generate-notes --verify-tag --draft

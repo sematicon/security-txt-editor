@@ -1,0 +1,41 @@
+{
+  "syntax": {
+    "no-colon": "Zeile {line} ist weder Kommentar noch ein Feld im Format „Name: Wert“.",
+    "field-name": "Ungültiger Feldname „{name}“.",
+    "no-space": "Nach dem Doppelpunkt wird genau ein Leerzeichen erwartet."
+  },
+  "field": {
+    "missing": "Das Feld {field} ist ein Pflichtfeld.",
+    "duplicate": "Das Feld {field} darf nur einmal vorkommen (gefunden: {count}).",
+    "unknown": "„{field}“ ist kein registriertes Feld und wird von Lesern ignoriert.",
+    "empty": "Das Feld {field} hat keinen Wert."
+  },
+  "expires": {
+    "format": "Expires muss ein Zeitstempel nach RFC 3339 sein, z. B. 2027-12-31T23:00:00.000Z.",
+    "past": "Die Datei ist am {date} abgelaufen; Leser müssen sie als veraltet behandeln.",
+    "too-far": "Expires liegt {days} Tage in der Zukunft; RFC 9116 empfiehlt weniger als ein Jahr.",
+    "soon": "Die Datei läuft in {days} Tag(en) ab – planen Sie jetzt die Erneuerung."
+  },
+  "languages": { "tag": "„{tag}“ ist kein gültiges Sprach-Tag nach RFC 5646." },
+  "uri": {
+    "invalid": "„{value}“ ist keine vollständige URI (erwartet z. B. {example}).",
+    "http": "Webadressen müssen https:// verwenden, nicht http://.",
+    "scheme": "„{scheme}:“ ist für {field} nicht erlaubt (erlaubt: {allowed}).",
+    "host": "Die https-Adresse enthält keinen Hostnamen.",
+    "userinfo": "URIs sollten keine Benutzernamen oder Passwörter enthalten.",
+    "mailto": "Bitte eine vollständige E-Mail-Adresse eingeben, z. B. security@example.com.",
+    "tel": "Bitte die Telefonnummer international angeben, z. B. +49-89-1234567.",
+    "openpgp4fpr": "Ein Fingerabdruck besteht aus 40 (oder 64) Hexadezimalzeichen."
+  },
+  "csaf": { "path": "CSAF muss auf eine Datei provider-metadata.json zeigen." },
+  "encryption": {
+    "embedded": "Fügen Sie nicht den Schlüssel selbst ein – verlinken Sie ihn.",
+    "missing": "Fügen Sie einen Encryption-Schlüssel hinzu, damit Forschende vertraulich per E-Mail melden können."
+  },
+  "policy": { "missing": "Ein Policy-Link erklärt Forschenden, was sie erwarten dürfen und was erlaubt ist." },
+  "canonical": {
+    "path": "Canonical endet üblicherweise auf /.well-known/security.txt.",
+    "missing-signed": "Signierte Dateien sollten Canonical enthalten, damit die Signatur nicht auf einer anderen Website wiederverwendet werden kann."
+  },
+  "signature": { "missing": "Signieren Sie die Datei mit OpenPGP, damit Leser die Echtheit prüfen können (Schritt 2)." }
+}

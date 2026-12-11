@@ -1,0 +1,93 @@
+{
+  "title": "security.txt Studio",
+  "skip": "Zum Inhalt springen",
+  "workflow": "Arbeitsablauf",
+  "nav": {
+    "editor": "Bearbeiten",
+    "sign": "Signieren",
+    "verify": "Verifizieren",
+    "online": "Online prüfen",
+    "publish": "Veröffentlichen"
+  },
+  "theme": "Helles / dunkles Design umschalten",
+  "help": "Hilfe",
+  "close": "Schließen",
+  "required": "Pflichtfeld",
+  "optional": "Optional",
+  "copy": "Kopieren",
+  "copied": "In die Zwischenablage kopiert",
+  "copyFailed": "Die Zwischenablage ist nicht verfügbar.",
+  "download": "Herunterladen",
+  "cancel": "Abbrechen",
+  "remove": "Entfernen",
+  "language": "Sprache",
+  "fileTooLarge": "Die Datei ist zu groß (maximal {size} KB).",
+  "loading": "Lädt …",
+  "openInEditor": "Im Editor öffnen",
+  "footer": {
+    "local": "Läuft lokal – Schlüssel und Passphrasen verlassen diesen Rechner nie."
+  },
+  "status": {
+    "pass": "Bestanden",
+    "warn": "Warnungen",
+    "fail": "Fehlgeschlagen",
+    "info": "Hinweis",
+    "error": "Fehler",
+    "warning": "Warnungen"
+  },
+  "errors": {
+    "noToken": "Diese Seite wurde ohne Sitzungs-Token geöffnet. Bitte schließen Sie sie und verwenden Sie den Link, den security-txt-editor im Terminal ausgibt.",
+    "unreachable": "Das Editor-Backend ist nicht erreichbar. Läuft security-txt-editor noch?"
+  },
+  "handbook": "Handbuch",
+  "promo": {
+    "title": "Ein Angebot der sematicon AG",
+    "text": "Industrial IT Security aus Deutschland. Sie brauchen Unterstützung bei Vulnerability Disclosure, OpenPGP-Schlüsseln oder der Absicherung Ihrer Produkte und Infrastruktur? Unsere Expertinnen und Experten helfen gern.",
+    "cta": "Zu sematicon.com",
+    "short": "Kostenlos & Open Source – mit Sorgfalt entwickelt von der sematicon AG, Industrial IT Security.",
+    "claim": "Industrial IT Security"
+  },
+  "about": {
+    "open": "Über",
+    "version": "Version",
+    "lead": "Ein Editor für security.txt-Dateien nach RFC 9116: erstellen, signieren, verifizieren, online prüfen und veröffentlichen.",
+    "oss": {
+      "title": "Freie Open-Source-Software",
+      "text": "security.txt Studio ist freie Open-Source-Software. Sie wird von der sematicon AG kostenlos als Beitrag für die Community veröffentlicht. Sie wird nicht verkauft, ist nicht Teil eines kostenpflichtigen Produkts oder einer Dienstleistung, und es werden keine kostenpflichtigen Supportleistungen, Wartung oder Gewährleistung angeboten. Fragen, Fehlermeldungen und Beiträge sind auf GitHub willkommen und werden nach bestem Bemühen bearbeitet."
+    },
+    "license": {
+      "title": "GNU General Public License, Version 2",
+      "text": "Dieses Programm ist freie Software. Sie können es unter den Bedingungen der GNU General Public License, wie von der Free Software Foundation veröffentlicht, weitergeben und/oder verändern, ausschließlich gemäß Version 2 der Lizenz (GPL-2.0-only). Eine Kopie der Lizenz liegt diesem Programm bei; sie wird unten angezeigt und ist in jedem Download als LICENSE enthalten. Rechtsverbindlich ist nur der englische Originaltext.",
+      "full": "Vollständigen Lizenztext anzeigen"
+    },
+    "warranty": {
+      "title": "Keine Gewährleistung",
+      "text": "Dieses Programm wird in der Hoffnung verbreitet, dass es nützlich ist, aber OHNE JEDE GEWÄHRLEISTUNG – sogar ohne die implizite Gewährleistung der MARKTREIFE oder der EIGNUNG FÜR EINEN BESTIMMTEN ZWECK. Details finden Sie in der GNU General Public License. Für die Prüfung der erstellten und veröffentlichten Dateien bleiben Sie selbst verantwortlich."
+    },
+    "privacy": {
+      "title": "Datenschutz",
+      "text": "Das Programm läuft vollständig auf diesem Rechner. Schlüssel, Passphrasen und Dokumente verlassen ihn nie. Netzwerkverbindungen entstehen nur, wenn Sie sie selbst auslösen: Online-Prüfung, Laden von einer URL oder Link-Prüfung. Es gibt keine Telemetrie und kein Tracking."
+    },
+    "security": {
+      "title": "Schwachstelle melden",
+      "text": "Sie haben ein Sicherheitsproblem in security.txt Studio selbst gefunden? Bitte melden Sie es vertraulich über die GitHub Security Advisories, nicht in einem öffentlichen Issue.",
+      "link": "Schwachstelle auf GitHub melden"
+    },
+    "components": "Komponenten von Drittanbietern",
+    "trademark": "sematicon und das sematicon-Logo sind Marken der sematicon AG und fallen nicht unter die GPL.",
+    "source": "Quellcode",
+    "tabs": {
+      "program": "Programm",
+      "company": "sematicon AG",
+      "gpl": "Lizenz (GPL)"
+    },
+    "company": {
+      "title": "Über uns",
+      "text": "Die sematicon AG ist ein Unternehmen mit Schwerpunkt industrielle IT-Sicherheit. Sicherheitslücken müssen schnell die richtigen Personen erreichen; security.txt ist dafür der einfachste Baustein, und dieses Werkzeug soll es jeder Organisation leicht machen, eine bereitzustellen."
+    },
+    "maintainer": {
+      "title": "Herausgeber und Pflege",
+      "text": "security.txt Studio wird von der sematicon AG als freie Open-Source-Software entwickelt, veröffentlicht und gepflegt. Beiträge aus der Community sind willkommen."
+    }
+  }
+}

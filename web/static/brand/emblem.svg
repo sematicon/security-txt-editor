@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" height="100%" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;" version="1.1" viewBox="0 0 260 304" width="100%">
+    <g id="Emblem">
+        <g transform="matrix(4.16667,0,0,4.16667,-19.975,-364.233)">
+            <path d="M4.794,135.842L4.794,101.611L30.56,87.416L30.727,120.454L4.794,135.842Z" style="fill:rgb(210,36,41);"/>
+        </g>
+        <g transform="matrix(4.16667,0,0,4.16667,-19.975,-364.233)">
+            <path d="M40.921,160.258L40.842,144.827L54.732,136.535L54.645,119.324L66.797,111.733L66.965,144.771L40.921,160.258Z" style="fill:rgb(210,36,41);"/>
+        </g>
+        <g transform="matrix(4.16667,0,0,4.16667,-19.975,-364.233)">
+            <path d="M22.618,147.704L22.539,132.273L36.429,123.981L36.342,106.77L48.493,99.18L48.661,132.218L22.618,147.704Z" style="fill:rgb(210,36,41);"/>
+        </g>
+    </g>
+</svg>

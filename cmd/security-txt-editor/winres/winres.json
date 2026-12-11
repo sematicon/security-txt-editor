@@ -1,0 +1,56 @@
+{
+  "RT_GROUP_ICON": {
+    "APP": {
+      "0000": "icon.png"
+    }
+  },
+  "RT_MANIFEST": {
+    "#1": {
+      "0409": {
+        "identity": {
+          "name": "sematicon.security-txt-editor",
+          "version": "0.0.0.0"
+        },
+        "description": "security.txt Studio",
+        "minimum-os": "win7",
+        "execution-level": "as invoker",
+        "ui-access": false,
+        "auto-elevate": false,
+        "dpi-awareness": "system",
+        "disable-theming": false,
+        "disable-window-filtering": false,
+        "high-resolution-scrolling-aware": false,
+        "ultra-high-resolution-scrolling-aware": false,
+        "long-path-aware": true,
+        "printer-driver-isolation": false,
+        "gdi-scaling": false,
+        "segment-heap": false,
+        "use-common-controls-v6": false
+      }
+    }
+  },
+  "RT_VERSION": {
+    "#1": {
+      "0000": {
+        "fixed": {
+          "file_version": "0.0.0.0",
+          "product_version": "0.0.0.0"
+        },
+        "info": {
+          "0409": {
+            "CompanyName": "sematicon AG",
+            "FileDescription": "security.txt Studio - RFC 9116 security.txt editor",
+            "FileVersion": "0.0.0.0",
+            "InternalName": "security-txt-editor",
+            "LegalCopyright": "Copyright (C) 2026 sematicon AG. Licensed under GPL-2.0-only.",
+            "LegalTrademarks": "sematicon is a trademark of sematicon AG.",
+            "OriginalFilename": "security-txt-editor.exe",
+            "ProductName": "security.txt Studio",
+            "ProductVersion": "0.0.0.0",
+            "Comments": "https://github.com/sematicon/security-txt-editor"
+          }
+        }
+      }
+    }
+  }
+}

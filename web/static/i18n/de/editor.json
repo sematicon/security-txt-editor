@@ -1,0 +1,159 @@
+{
+  "title": "security.txt bearbeiten",
+  "lead": "Füllen Sie die Felder aus. Die Vorschau rechts zeigt die fertige Datei und was noch fehlt.",
+  "repeatable": "Darf mehrfach vorkommen",
+  "once": "Höchstens einmal",
+  "toolbar": {
+    "undo": "Rückgängig (Strg+Z)",
+    "redo": "Wiederholen (Strg+Y)",
+    "open": "Datei öffnen",
+    "loadUrl": "Von URL laden",
+    "checkLinks": "Links prüfen",
+    "openMenu": "Öffnen",
+    "more": "Weitere Aktionen",
+    "checkLinksHint": "Alle Webadressen, den Schlüssel und CSAF-Metadaten testen"
+  },
+  "templates": {
+    "minimal": {
+      "title": "Minimal",
+      "desc": "Nur die beiden Pflichtfelder Contact und Expires."
+    },
+    "recommended": {
+      "title": "Empfohlen",
+      "desc": "Contact, Schlüssel, Sprachen, Canonical, Richtlinie und Danksagungen."
+    },
+    "complete": {
+      "title": "Vollständig",
+      "desc": "Alle registrierten Felder inkl. CSAF, wie bei erfahrenen Sicherheitsteams."
+    },
+    "empty": {
+      "title": "Leer beginnen",
+      "desc": "Leere Pflichtfelder für einen Neuanfang."
+    }
+  },
+  "toast": {
+    "template": "Vorlage übernommen – Strg+Z stellt den vorherigen Inhalt wieder her.",
+    "opened": "Datei in den Editor geladen.",
+    "openedSigned": "Signierte Datei geladen. Die alte Signatur wurde zum Bearbeiten entfernt – signieren Sie sie in Schritt 2 neu.",
+    "removed": "{name} entfernt – Strg+Z macht es rückgängig."
+  },
+  "header": {
+    "title": "security.txt für {domain} – so melden Sie uns Sicherheitslücken",
+    "standard": "Format: RFC 9116 „A File Format to Aid in Security Vulnerability Disclosure“ – https://www.rfc-editor.org/rfc/rfc9116",
+    "location": "Offizieller Ort: https://{domain}/.well-known/security.txt (RFC 9116 §3)",
+    "report": "Schwachstelle gefunden? Bitte einen der Contact-Einträge nutzen; vertrauliche Details mit unserem Schlüssel (Encryption) verschlüsseln.",
+    "signed": "Diese Datei sollte OpenPGP-signiert sein (RFC 9116 §2.3) – Signatur mit unserem veröffentlichten öffentlichen Schlüssel prüfen.",
+    "insert": "Standard-Kopf einfügen",
+    "commentAll": "RFC-Kommentare zu allen Feldern hinzufügen",
+    "inserted": "Beschreibender Kopf mit RFC-Verweisen eingefügt.",
+    "commented": "{count} Feld(er) haben einen erklärenden Kommentar erhalten.",
+    "label": "Kopfkommentar der Datei",
+    "placeholder": "z. B. security.txt für example.com",
+    "hint": "Kommentarzeilen am Anfang der Datei: was die Datei ist, welchem Standard sie folgt und wo sie liegt. Jede Zeile wird zu einem #-Kommentar.",
+    "insertHint": "Beschreibt die Datei und verweist auf RFC 9116",
+    "commentAllHint": "Erklärt jedes Feld mit seinem RFC-Abschnitt"
+  },
+  "footer": {
+    "label": "Abschließender Kommentar",
+    "placeholder": "z. B. Danke, dass Sie uns helfen, unsere Nutzer zu schützen.",
+    "hint": "Optionale Kommentarzeilen am Ende der Datei."
+  },
+  "emptyFields": "Noch keine Felder. Fügen Sie Contact und Expires aus der Liste unten hinzu.",
+  "card": {
+    "up": "Nach oben",
+    "down": "Nach unten",
+    "duplicate": "Weiteres Feld dieser Art hinzufügen",
+    "help": "Feld erklären",
+    "remove": "Feld entfernen",
+    "comment": "Kommentar über diesem Feld",
+    "commentPlaceholder": "Optionale Erläuterung für menschliche Leser",
+    "checkLink": "Erreichbarkeit prüfen (Webseite, Schlüssel, CSAF-Metadaten)",
+    "more": "Weitere Aktionen",
+    "addComment": "Kommentar hinzufügen",
+    "removeComment": "Kommentar entfernen"
+  },
+  "custom": {
+    "summary": "Erweiterungsfeld: nach RFC 9116 erlaubt, aber Leser ignorieren unbekannte Felder.",
+    "badge": "Eigenes Feld",
+    "namePlaceholder": "Feld-Name",
+    "nameLabel": "Feldname",
+    "valuePlaceholder": "Wert",
+    "short": "Ein Erweiterungsfeld mit frei wählbarem Namen.",
+    "ext": "Erweiterung"
+  },
+  "palette": {
+    "button": "Feld hinzufügen"
+  },
+  "contact": {
+    "type": "Art des Kontakts",
+    "mail": "E-Mail",
+    "web": "Web / Formular",
+    "phone": "Telefon"
+  },
+  "expires": {
+    "time": "Uhrzeit (UTC)",
+    "invalid": "Ungültiges Datum",
+    "validFor": "Noch {days} Tage gültig – bis {date}",
+    "expired": "Abgelaufen am {date}",
+    "tooFar": "{days} Tage in der Zukunft – RFC empfiehlt weniger als ein Jahr",
+    "soon": "Nur noch {days} Tage",
+    "q3m": "3 Monate",
+    "q6m": "6 Monate",
+    "q1y": "1 Jahr",
+    "reminderHint": "Termin (.ics) 30 Tage vor Ablauf für Ihren Kalender herunterladen",
+    "reminderSummary": "security.txt {domain} erneuern",
+    "reminderDescription": "Die security.txt von {domain} läuft am {date} ab. Expires anpassen, neu signieren, hochladen und den Online-Check ausführen."
+  },
+  "languages": {
+    "add": "Sprache hinzufügen, z. B. de"
+  },
+  "encryption": {
+    "type": "Art des Schlüsselverweises",
+    "url": "Schlüssel-URL",
+    "fpr": "Fingerabdruck",
+    "dns": "DNS",
+    "fromKey": "Fingerabdruck meines Schlüssels verwenden"
+  },
+  "preview": {
+    "mode": "Ansicht",
+    "preview": "Vorschau",
+    "source": "Quelltext",
+    "sourceLabel": "Quelltext der security.txt",
+    "downloadUnsigned": "Herunterladen (unsigniert)",
+    "toSign": "Weiter zum Signieren",
+    "empty": "Das Dokument ist leer."
+  },
+  "summary": {
+    "ok": "Konform zu RFC 9116",
+    "warn": "Gültig, mit Empfehlungen",
+    "error": "Noch nicht konform",
+    "detail": "{fields} Felder · live gegen RFC 9116 geprüft"
+  },
+  "issues": {
+    "none": "Alles bestens – keine Befunde.",
+    "title": "Befunde",
+    "line": "Zeile {line}"
+  },
+  "seal": {
+    "signed": "Signiert",
+    "stale": "Seit dem Signieren geändert"
+  },
+  "loadUrl": {
+    "title": "Veröffentlichte security.txt laden",
+    "intro": "Lädt die Datei von einem laufenden Webserver, um sie zu bearbeiten, zu erneuern oder neu zu signieren.",
+    "label": "Domain oder URL",
+    "hint": "example.com prüft /.well-known/security.txt und /security.txt; eine exakte URL lädt genau diese Datei, z. B. https://example.com/eigener/pfad/security.txt oder http://localhost:8080.",
+    "load": "Laden",
+    "loaded": "Geladen von {url}"
+  },
+  "links": {
+    "ok": "Alle {total} Links sind erreichbar und gültig.",
+    "warn": "{count} von {total} Links haben Warnungen – siehe Feldkarten.",
+    "failed": "{count} von {total} Links sind nicht erreichbar oder ungültig – siehe Feldkarten."
+  },
+  "drop": "security.txt-Datei hier ablegen, um sie zu öffnen",
+  "comments": {
+    "lines": "{count} Zeile(n)",
+    "none": "leer"
+  }
+}

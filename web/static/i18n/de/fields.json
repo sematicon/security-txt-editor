@@ -1,0 +1,118 @@
+{
+  "Contact": {
+    "title": "Contact – Meldeweg",
+    "short": "E-Mail, Webformular oder Telefonnummer für Schwachstellenmeldungen.",
+    "summary": "So erreichen Sicherheitsforschende Ihr Team. Ein Eintrag pro Kanal – der erste ist Ihr bevorzugter Kanal.",
+    "comment": "So erreichen Sie unser Sicherheitsteam",
+    "details": [
+      "Contact ist das Herzstück der security.txt und neben Expires das einzige Pflichtfeld. Jeder Wert ist eine URI: eine E-Mail-Adresse (mailto:), eine Webseite bzw. ein Formular (https://) oder eine Telefonnummer (tel:).",
+      "Bei mehreren Contact-Feldern drückt die Reihenfolge Ihre Präferenz aus: Forschende versuchen es zuerst beim ersten Eintrag.",
+      "Webadressen müssen HTTPS verwenden. Telefonnummern müssen im internationalen Format angegeben werden, z. B. +49-89-1234567."
+    ],
+    "tips": [
+      "Verwenden Sie ein Team-Postfach wie security@ statt einer persönlichen Adresse – Zuständigkeiten ändern sich.",
+      "Ein Webformular erlaubt strukturierte Angaben (betroffenes Produkt, Version, Proof of Concept).",
+      "Überwachen Sie den Kanal: Eine unbeantwortete Meldung ist schlimmer als gar keine security.txt."
+    ]
+  },
+  "Expires": {
+    "title": "Expires – gültig bis",
+    "short": "Zeitpunkt, ab dem die Datei als veraltet gilt.",
+    "summary": "Datum und Uhrzeit, ab denen diese Datei veraltet ist. Pflichtfeld, genau einmal. Empfohlen: weniger als ein Jahr in der Zukunft.",
+    "comment": "Wie lange die Angaben in dieser Datei gültig sind",
+    "details": [
+      "Expires schützt Forschende vor veralteten Kontaktdaten. Nach diesem Zeitpunkt müssen Leser die gesamte Datei als veraltet behandeln und sollten sich nicht mehr darauf verlassen.",
+      "Der Wert ist ein Zeitstempel nach RFC 3339, z. B. 2027-12-31T23:00:00.000Z. Der Editor schreibt immer UTC (das abschließende Z)."
+    ],
+    "tips": [
+      "Wählen Sie ein Datum weniger als ein Jahr in der Zukunft (Empfehlung von RFC 9116) und setzen Sie 30 Tage vorher eine Kalender-Erinnerung.",
+      "Erneuern heißt: Expires anpassen, neu signieren, erneut hochladen – der Online-Check bestätigt den Erfolg."
+    ]
+  },
+  "Encryption": {
+    "title": "Encryption – Schlüssel für vertrauliche Meldungen",
+    "short": "Wo Ihr OpenPGP-Schlüssel für verschlüsselte Meldungen liegt.",
+    "summary": "Verweist auf den OpenPGP-Schlüssel, mit dem Forschende ihre Meldung verschlüsseln sollen. Auf den Schlüssel verlinken – niemals den Schlüssel selbst einfügen.",
+    "comment": "Unser OpenPGP-Schlüssel",
+    "details": [
+      "Schwachstellenmeldungen enthalten oft sensible Details. Mit einem Verschlüsselungsschlüssel können Forschende diese vertraulich per E-Mail senden.",
+      "Drei Formen sind möglich: eine https://-URL zur .asc-Schlüsseldatei, ein openpgp4fpr:-Fingerabdruck, der auf Keyservern nachgeschlagen werden kann, oder ein dns:-Verweis auf einen OPENPGPKEY-DNS-Eintrag."
+    ],
+    "tips": [
+      "Veröffentlichen Sie den öffentlichen Schlüssel auf Ihrem eigenen HTTPS-Server, z. B. unter /.well-known/pgp-key.asc.",
+      "Verwenden Sie einen eigenen Schlüssel für das Sicherheitsteam. Der Editor kann ihn in Schritt 2 erstellen.",
+      "Der Schlüssel zum Signieren der security.txt darf derselbe sein – muss es aber nicht."
+    ]
+  },
+  "Acknowledgments": {
+    "title": "Acknowledgments – Hall of Fame",
+    "short": "Seite, auf der Sie meldenden Forschenden danken.",
+    "summary": "Link zu einer Seite, auf der Sie Forschenden öffentlich für ihre Meldungen danken.",
+    "comment": "Unsere Danksagungen an Sicherheitsforschende",
+    "details": [
+      "Anerkennung ist eine starke Motivation für Forschende. Eine Hall of Fame zeigt, dass Meldungen willkommen sind und geschätzt werden.",
+      "Die URL muss HTTPS verwenden."
+    ],
+    "tips": ["Fragen Sie Forschende, ob und wie sie genannt werden möchten, bevor Sie sie aufführen."]
+  },
+  "Preferred-Languages": {
+    "title": "Preferred-Languages – Sprachen",
+    "short": "Sprachen, die Ihr Sicherheitsteam versteht, z. B. en, de.",
+    "summary": "Kommagetrennte Liste von Sprach-Tags (RFC 5646), die Ihr Team für Meldungen bevorzugt. Höchstens einmal.",
+    "comment": "Sprachen, die unser Sicherheitsteam spricht",
+    "details": [
+      "Sprach-Tags sind kurze Codes wie en (Englisch), de (Deutsch), fr (Französisch). Regionale Varianten sind erlaubt, z. B. de-CH.",
+      "Forschende dürfen trotzdem in anderen Sprachen schreiben; das Feld drückt nur Ihre Präferenz aus."
+    ],
+    "tips": ["Englisch ist die gemeinsame Sprache der Security-Community – nehmen Sie en auf, wenn irgend möglich."]
+  },
+  "Canonical": {
+    "title": "Canonical – offizieller Speicherort",
+    "short": "Die URL(s), unter denen genau diese Datei veröffentlicht ist.",
+    "summary": "Die Adresse(n), unter denen diese Datei offiziell liegt. Für signierte Dateien dringend empfohlen.",
+    "comment": "Offizielle Adresse dieser Datei",
+    "details": [
+      "Canonical sagt Lesern, wo die Datei liegen soll. Kopiert jemand Ihre signierte Datei auf eine andere Website, fällt die Abweichung sofort auf.",
+      "Führen Sie jeden Ort auf, an dem Sie die Datei veröffentlichen, z. B. mit und ohne www."
+    ],
+    "tips": [
+      "Verwenden Sie die vollständige URL inklusive /.well-known/security.txt.",
+      "Signieren Sie erst, wenn Canonical vollständig ist – spätere Änderungen machen die Signatur ungültig."
+    ]
+  },
+  "Policy": {
+    "title": "Policy – Offenlegungsrichtlinie",
+    "short": "Ihre Richtlinie zur koordinierten Offenlegung (CVD).",
+    "summary": "Link zu Ihrer Vulnerability-Disclosure-Richtlinie: Geltungsbereich, Regeln, Safe Harbor und was Forschende erwarten können.",
+    "comment": "Unsere Richtlinie zur Meldung von Schwachstellen",
+    "details": [
+      "Eine gute Richtlinie beantwortet: Was gehört zum Geltungsbereich, welche Tests sind erlaubt, wie schnell antworten Sie, gibt es Safe Harbor oder Belohnungen und wie wird die Veröffentlichung koordiniert.",
+      "Die URL muss HTTPS verwenden."
+    ],
+    "tips": ["Vorlagen gibt es u. a. bei disclose.io, der CISA und dem BSI (CVD-Leitlinie)."]
+  },
+  "Hiring": {
+    "title": "Hiring – Stellenangebote",
+    "short": "Link zu offenen Stellen im Security-Bereich.",
+    "summary": "Link zu Stellenangeboten in Ihrem Sicherheitsteam.",
+    "comment": "Stellenangebote im Sicherheitsteam",
+    "details": ["Wer Schwachstellen in Ihren Systemen findet, ist oft genau die Person, die Sie einstellen möchten."],
+    "tips": ["Verlinken Sie eine dauerhaft gültige Seite statt einer einzelnen Stellenanzeige."]
+  },
+  "CSAF": {
+    "title": "CSAF – maschinenlesbare Advisories",
+    "short": "Ihre CSAF-2.0-Datei provider-metadata.json.",
+    "summary": "Speicherort Ihrer CSAF-Provider-Metadaten für maschinenlesbare Sicherheitshinweise (CSAF 2.0).",
+    "comment": "Common Security Advisory Framework (CSAF 2.0) – Provider-Metadaten",
+    "details": [
+      "Das Common Security Advisory Framework (OASIS-Standard) ermöglicht Kunden die automatische Verarbeitung Ihrer Sicherheitshinweise. Das Feld muss auf provider-metadata.json zeigen.",
+      "CSAF ist im IANA-Register für security.txt-Felder eingetragen und wird von Kunden und Regulierern zunehmend erwartet (z. B. EU Cyber Resilience Act)."
+    ],
+    "tips": ["Üblicher Speicherort ist /.well-known/csaf/provider-metadata.json."]
+  },
+  "_custom": {
+    "title": "Erweiterungsfeld",
+    "summary": "Ein nicht registriertes Feld. Nach RFC 9116 erlaubt, aber Leser ignorieren unbekannte Felder.",
+    "details": ["Setzen Sie Erweiterungsfelder sparsam ein. Ein neues Standardfeld sollte bei der IANA registriert werden."]
+  }
+}

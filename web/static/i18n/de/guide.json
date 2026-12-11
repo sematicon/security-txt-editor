@@ -1,0 +1,375 @@
+{
+  "nav": {
+    "page": "Diese Seite",
+    "quickstart": "Schnellstart",
+    "glossary": "Begriffe",
+    "faq": "Probleme & FAQ",
+    "welcome": "Willkommens-Tour"
+  },
+  "welcome": {
+    "eyebrow": "Willkommen im security.txt Studio",
+    "title": "Ihr Sicherheitskontakt in 10 Minuten",
+    "lead": "Eine security.txt ist eine kleine Textdatei auf Ihrer Website. Sie sagt Menschen, die eine Sicherheitslücke entdecken, wie sie Sie erreichen – damit die Lücke Ihnen gemeldet wird statt öffentlich zu werden. Dieses Programm erstellt die Datei Schritt für Schritt mit Ihnen. Technisches Wissen ist nicht nötig.",
+    "needTitle": "Was Sie brauchen",
+    "need": [
+      "Eine E-Mail-Adresse, an der Ihr Team Sicherheitsmeldungen empfängt (z. B. security@ihre-firma.de).",
+      "Etwa 10 Minuten Zeit.",
+      "Jemanden, der eine Datei auf Ihre Website hochladen kann – Sie selbst, Ihre IT oder Ihre Webagentur. Das Programm erstellt eine Anleitung, die Sie einfach weiterleiten können."
+    ],
+    "stepsTitle": "So funktioniert es",
+    "steps": [
+      {
+        "t": "Ausfüllen",
+        "d": "Kontaktdaten eintragen. Alles ist erklärt; rote Markierungen zeigen, was fehlt."
+      },
+      {
+        "t": "Signieren",
+        "d": "Optional, aber empfohlen: Ein digitales Siegel beweist, dass die Datei wirklich von Ihnen ist. Der Schlüssel entsteht per Klick."
+      },
+      {
+        "t": "Verifizieren",
+        "d": "Das Siegel kontrollieren – genau so, wie es Sicherheitsforschende tun."
+      },
+      {
+        "t": "Online prüfen",
+        "d": "Nach dem Hochladen Ihre Website testen: Wird die Datei gefunden, ist sie korrekt?"
+      },
+      {
+        "t": "Veröffentlichen",
+        "d": "Datei und Schritt-für-Schritt-Anleitung für Ihren Webserver herunterladen."
+      }
+    ],
+    "startTitle": "Wie möchten Sie beginnen?",
+    "startNew": "Assistent starten",
+    "startNewHint": "Empfohlen: 6 einfache Fragen, danach ist Ihre Datei fertig.",
+    "startFile": "Datei von meinem Computer öffnen",
+    "startFileHint": "Sie haben bereits eine security.txt und möchten sie ändern.",
+    "startUrl": "Von meiner Website laden",
+    "startUrlHint": "Die Datei laden, die schon online ist – z. B. um sie zu erneuern.",
+    "privacy": "Alles läuft auf diesem Computer. Ihre Daten, Schlüssel und Passwörter werden nirgendwohin gesendet.",
+    "dontShow": "Nicht mehr anzeigen (jederzeit über die ?-Schaltfläche erreichbar)",
+    "close": "Erst einmal umsehen",
+    "more": "Neu bei security.txt? Die kurze Einführung steht im Handbuch."
+  },
+  "quickstart": {
+    "title": "Schnellstart – Schritt für Schritt",
+    "sections": [
+      {
+        "h": "1. Angaben ausfüllen (Bearbeiten)",
+        "list": [
+          "Ersetzen Sie security@example.com durch Ihre echte Sicherheits-E-Mail-Adresse. Nehmen Sie ein Team-Postfach, kein persönliches.",
+          "Prüfen Sie das Datum bei „Expires“: Vor diesem Datum muss die Datei erneuert werden. Ein Jahr ist eine gute Wahl.",
+          "Alles andere ist optional. Ein Klick auf das ? an jedem Feld erklärt es in einfachen Worten.",
+          "Rote Markierungen müssen behoben werden, gelbe sind Tipps. Die Vorschau rechts zeigt die fertige Datei."
+        ]
+      },
+      {
+        "h": "2. Digitales Siegel anbringen (Signieren) – empfohlen",
+        "list": [
+          "Klicken Sie auf „Neuen Schlüssel erstellen“, tragen Sie Organisationsname und E-Mail-Adresse ein und wählen Sie eine lange Passphrase (ein Satz aus mehreren Wörtern).",
+          "WICHTIG: Laden Sie den privaten Schlüssel herunter und speichern Sie ihn zusammen mit der Passphrase in Ihrem Passwort-Manager. Beides brauchen Sie nächstes Jahr wieder.",
+          "Geben Sie rechts die Passphrase ein und klicken Sie auf „security.txt signieren“."
+        ]
+      },
+      {
+        "h": "3. Dateien hochladen (Veröffentlichen)",
+        "list": [
+          "Laden Sie die security.txt herunter (und Ihren öffentlichen Schlüssel, falls Sie signiert haben).",
+          "Laden Sie die security.txt auf Ihrer Website in den Ordner .well-known hoch – die Adresse muss https://ihre-domain/.well-known/security.txt lauten.",
+          "Nicht Ihre Aufgabe? Laden Sie das ZIP-Paket herunter und senden Sie es an Ihre IT oder Webagentur. Es enthält Anleitungen für alle gängigen Webserver."
+        ]
+      },
+      {
+        "h": "4. Testen (Online prüfen)",
+        "list": [
+          "Geben Sie Ihre Domain ein, z. B. ihre-firma.de, und klicken Sie auf „Jetzt prüfen“.",
+          "Grün heißt: alles in Ordnung. Bei Rot steht im Bericht genau, was zu tun ist."
+        ]
+      },
+      {
+        "h": "5. Erneuern nicht vergessen",
+        "list": [
+          "Laden Sie die Kalender-Erinnerung neben dem Expires-Datum herunter. Laden Sie 30 Tage vor Ablauf die Datei von Ihrer Website („Von URL laden“), verlängern Sie das Datum, signieren Sie neu und laden Sie sie hoch."
+        ]
+      }
+    ]
+  },
+  "glossary": {
+    "title": "Begriffe – die Fachwörter erklärt",
+    "terms": [
+      {
+        "term": "security.txt",
+        "def": "Eine kleine Textdatei auf Ihrer Website, die Sicherheitsforschenden sagt, wie sie Ihnen Schwachstellen melden. Festgelegt im Internet-Standard RFC 9116."
+      },
+      {
+        "term": "RFC 9116",
+        "def": "Der offizielle Internet-Standard für security.txt. Dieses Programm hält sich daran und prüft Ihre Datei automatisch dagegen."
+      },
+      {
+        "term": ".well-known",
+        "def": "Ein besonderer Ordner auf Websites für Standard-Dateien. Ihre Datei gehört nach https://ihre-domain/.well-known/security.txt. Der Punkt am Anfang des Namens ist wichtig."
+      },
+      {
+        "term": "HTTPS",
+        "def": "Die verschlüsselte Verbindung einer Website (das Schloss im Browser). Der Standard verlangt, dass die security.txt über HTTPS ausgeliefert wird."
+      },
+      {
+        "term": "Feld",
+        "def": "Eine Zeile der Datei, z. B. „Contact: mailto:security@example.com“. Name, Doppelpunkt, Wert."
+      },
+      {
+        "term": "Contact",
+        "def": "Wie man Sie erreicht: E-Mail-Adresse (mailto:), Webformular (https://) oder Telefonnummer (tel:). Pflichtfeld."
+      },
+      {
+        "term": "Expires",
+        "def": "Das Datum, ab dem die Datei veraltet ist. Pflichtfeld. Halten Sie es unter einem Jahr und erneuern Sie rechtzeitig."
+      },
+      {
+        "term": "Canonical",
+        "def": "Die Adresse, unter der diese Datei offiziell liegt. Verhindert den Missbrauch von Kopien auf anderen Websites."
+      },
+      {
+        "term": "Policy",
+        "def": "Link zu Ihren Regeln für das Melden von Schwachstellen (was getestet werden darf, wie Sie reagieren)."
+      },
+      {
+        "term": "CSAF",
+        "def": "Common Security Advisory Framework: ein Standard, um Sicherheitshinweise maschinenlesbar zu veröffentlichen. Das CSAF-Feld verweist auf Ihre provider-metadata.json. Nur nötig, wenn Sie solche Hinweise veröffentlichen."
+      },
+      {
+        "term": "OpenPGP / PGP",
+        "def": "Ein verbreitetes Verfahren für digitale Signaturen und Verschlüsselung, z. B. von E-Mails. Wird hier genutzt, um Ihre security.txt zu versiegeln."
+      },
+      {
+        "term": "Signatur (digitales Siegel)",
+        "def": "Beweist, dass die Datei von Ihnen stammt und nicht verändert wurde. Wie ein Siegel auf einem Briefumschlag."
+      },
+      {
+        "term": "Schlüsselpaar",
+        "def": "Zwei zusammengehörige Dateien: der private Schlüssel (geheim, nur Sie – erstellt Signaturen) und der öffentliche Schlüssel (für alle – prüft Signaturen und ermöglicht verschlüsselte Meldungen an Sie)."
+      },
+      {
+        "term": "Privater Schlüssel",
+        "def": "Die geheime Hälfte Ihres Schlüsselpaars. Bewahren Sie sie sicher auf, veröffentlichen Sie sie nie und senden Sie sie nie per E-Mail. Speichern Sie sie mit der Passphrase im Passwort-Manager."
+      },
+      {
+        "term": "Öffentlicher Schlüssel",
+        "def": "Die teilbare Hälfte. Sie laden ihn auf Ihre Website (z. B. als pgp-key.asc) und verweisen mit dem Encryption-Feld darauf."
+      },
+      {
+        "term": "Passphrase",
+        "def": "Das Passwort, das Ihren privaten Schlüssel schützt. Verwenden Sie einen langen Satz. Bei Verlust ist sie nicht wiederherstellbar."
+      },
+      {
+        "term": "Fingerabdruck",
+        "def": "Eine eindeutige, 40-stellige Kennung eines Schlüssels, wie eine Seriennummer. Damit stellt man sicher, den richtigen Schlüssel zu haben."
+      },
+      {
+        "term": "Encryption",
+        "def": "Feld, das auf Ihren öffentlichen Schlüssel verweist, damit Forschende Ihnen vertrauliche Meldungen senden können, die nur Sie lesen können."
+      },
+      {
+        "term": "Content-Type",
+        "def": "Die Kennzeichnung, die ein Webserver einer Datei mitgibt. Für die security.txt muss sie text/plain lauten. Der Online-Check prüft das."
+      },
+      {
+        "term": "Weiterleitung (Redirect)",
+        "def": "Wenn eine Webadresse automatisch auf eine andere verweist. Erlaubt, muss aber bei HTTPS bleiben."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Probleme & häufige Fragen",
+    "sections": [
+      {
+        "h": "„Signieren“ ist ausgegraut",
+        "p": "Zum Signieren benötigen Sie drei Dinge: einen Schlüssel (links erstellen oder laden), eine Datei ohne rote Fehler (gehen Sie zurück zu Bearbeiten und beheben Sie die roten Punkte) und Ihre Passphrase."
+      },
+      {
+        "h": "„Falsche Passphrase“",
+        "p": "Die Passphrase muss exakt der beim Erstellen des Schlüssels gewählten entsprechen – inklusive Groß-/Kleinschreibung und Leerzeichen. Ist sie verloren, erstellen Sie einen neuen Schlüssel; die alte Signatur bleibt gültig, bis Sie die Datei ersetzen."
+      },
+      {
+        "h": "Online-Check: „nicht gefunden“ (HTTP 404)",
+        "p": "Die Datei liegt nicht unter der erwarteten Adresse. Prüfen Sie, ob der Ordner .well-known (mit Punkt am Anfang) und die Datei security.txt (alles kleingeschrieben) heißt und ob sie in den Hauptordner der Website hochgeladen wurde."
+      },
+      {
+        "h": "Online-Check: falscher Content-Type",
+        "p": "Der Webserver liefert die Datei mit falscher Kennzeichnung aus. Im Schritt Veröffentlichen finden Sie eine einzeilige Einstellung für Ihren Webserver (nginx, Apache, IIS u. a.) – leiten Sie diese an Ihre IT weiter."
+      },
+      {
+        "h": "Online-Check: „weicht vom Editor ab“",
+        "p": "Die Datei auf der Website ist älter als die im Editor. Laden Sie die neue Datei erneut hoch (und leeren Sie ggf. den Website-Cache)."
+      },
+      {
+        "h": "Signatur nach dem Hochladen ungültig",
+        "p": "Die Datei wurde nach dem Signieren verändert – oft durch einen Editor oder ein Upload-Programm, das Zeilenumbrüche ändert oder Text ergänzt. Laden Sie die heruntergeladene Datei unverändert hoch, am besten per FTP/SFTP im Binärmodus."
+      },
+      {
+        "h": "Muss ich wirklich signieren?",
+        "p": "Nein, der Standard empfiehlt es nur. Eine Signatur macht Ihre Datei aber vertrauenswürdiger und schützt vor Fälschungen. Mit diesem Programm dauert es eine Minute."
+      },
+      {
+        "h": "Ich habe den privaten Schlüssel verloren",
+        "p": "Erstellen Sie einen neuen Schlüssel, signieren Sie neu und laden Sie sowohl die neue security.txt als auch den neuen öffentlichen Schlüssel hoch. Löschen Sie den alten öffentlichen Schlüssel von der Website."
+      },
+      {
+        "h": "Die Datei ist abgelaufen",
+        "p": "Laden Sie die Datei mit „Von URL laden“, wählen Sie bei Expires ein neues Datum, signieren Sie neu und laden Sie sie hoch. Nutzen Sie die Kalender-Erinnerung, damit das nicht wieder passiert."
+      },
+      {
+        "h": "Werden meine Daten ins Internet gesendet?",
+        "p": "Nein. Das Programm läuft nur auf diesem Computer. Es kontaktiert das Internet nur, wenn Sie ausdrücklich eine Website oder ihre Links prüfen – und liest dann nur öffentliche Dateien."
+      },
+      {
+        "h": "Wo wird meine Arbeit gespeichert?",
+        "p": "Ihr Entwurf wird automatisch in diesem Browser auf diesem Computer gespeichert. Schlüssel und Passphrasen werden nie gespeichert – laden Sie den Schlüssel herunter und bewahren Sie ihn selbst auf."
+      }
+    ]
+  },
+  "handbook": {
+    "title": "Handbuch",
+    "lead": "Alles über security.txt und dieses Programm – in einfachen Worten erklärt. Nutzen Sie die Suche oder das Inhaltsverzeichnis.",
+    "search": "Handbuch durchsuchen, z. B. Passphrase, 404, Expires …",
+    "noResults": "Nichts gefunden. Versuchen Sie ein anderes Wort, z. B. „Schlüssel“ oder „hochladen“.",
+    "toc": "Inhalt",
+    "toEditor": "Zum Editor",
+    "openStep": "Diesen Schritt öffnen",
+    "open": "Vollständiges Handbuch öffnen",
+    "chapters": {
+      "start": "Erste Schritte",
+      "quickstart": "Schnellstart",
+      "steps": "Die fünf Schritte im Detail",
+      "fields": "Alle Felder erklärt",
+      "servers": "Webserver einrichten (nginx, Apache, IIS …)",
+      "glossary": "Begriffe",
+      "faq": "Probleme & FAQ",
+      "privacy": "Datenschutz & Sicherheit dieses Programms",
+      "about": "Über das Programm & Tastenkürzel"
+    },
+    "serversIntro": "Geben Sie diese Anleitungen an die Person, die Ihre Website betreut. Jedes Snippet sorgt dafür, dass der Webserver die security.txt korrekt ausliefert (richtiger Ort, text/plain, HTTPS). Der Schritt Veröffentlichen zeigt dieselben Snippets mit Ihrer eigenen Domain, das ZIP-Paket enthält sie als Dateien.",
+    "privacy": [
+      {
+        "h": "Läuft nur auf Ihrem Computer",
+        "p": "Das Programm ist eine kleine Anwendung auf diesem Computer, die sich im Browser öffnet. Es ist keine Website: Ihre Eingaben werden nirgendwohin hochgeladen."
+      },
+      {
+        "h": "Schlüssel und Passphrasen",
+        "list": [
+          "Schlüssel werden auf diesem Computer erzeugt und nur im Speicher gehalten, solange die Seite offen ist.",
+          "Passphrasen werden nie gespeichert und nach der Verwendung gelöscht.",
+          "Der private Schlüssel kommt nie in Exporte oder das ZIP-Paket – das ist absichtlich gesperrt."
+        ]
+      },
+      {
+        "h": "Wann das Internet kontaktiert wird",
+        "list": [
+          "Nur wenn Sie „Jetzt prüfen“, „Links prüfen“, „Von URL laden“ oder die Erreichbarkeitsprüfung eines Feldes anklicken.",
+          "Es werden nur öffentliche Dateien gelesen (Ihre security.txt, Ihr öffentlicher Schlüssel, verlinkte Seiten, CSAF-Metadaten). Für Fingerabdrücke wird keys.openpgp.org abgefragt.",
+          "Beim Prüfen fremder Dateien werden nur öffentliche Internetadressen kontaktiert, um Ihr internes Netz zu schützen."
+        ]
+      },
+      {
+        "h": "Was gespeichert wird",
+        "p": "Nur Ihr Entwurf (der Text der security.txt) und Ihre Einstellungen (Sprache, Darstellung) bleiben in diesem Browser, damit Sie später weitermachen können. Löschen Sie die Browserdaten, um sie zu entfernen."
+      }
+    ],
+    "about": "security.txt Studio {version} – ein Open-Source-Editor für security.txt nach RFC 9116 von der sematicon AG. Sicherheitskontakt erstellen, signieren, verifizieren, online prüfen und veröffentlichen."
+  },
+  "assistant": {
+    "open": "Schritt-für-Schritt-Assistent",
+    "title": "security.txt-Assistent",
+    "back": "Zurück",
+    "next": "Weiter",
+    "create": "Meine security.txt erstellen",
+    "none": "leer lassen, wenn nicht vorhanden",
+    "pages": {
+      "domain": "Website",
+      "contact": "Kontakt",
+      "languages": "Sprachen",
+      "links": "Links",
+      "validity": "Gültigkeit",
+      "sign": "Siegel",
+      "summary": "Fertig"
+    },
+    "q": {
+      "domain": "Wie lautet die Adresse Ihrer Website?",
+      "contact": "Wie erreicht man Ihr Sicherheitsteam?",
+      "languages": "Welche Sprachen versteht Ihr Team?",
+      "links": "Haben Sie eine dieser Seiten? (alles optional)",
+      "validity": "Wie lange soll die Datei gültig sein?",
+      "sign": "Möchten Sie ein digitales Siegel (Signatur) hinzufügen?",
+      "summary": "Geschafft – das ist Ihre security.txt"
+    },
+    "why": {
+      "domain": "Die Datei liegt später auf dieser Website. Wir füllen damit die richtigen Adressen für Sie aus.",
+      "contact": "Das ist der wichtigste Teil: Wer ein Sicherheitsproblem findet, schreibt hierhin. Nehmen Sie ein Team-Postfach, das regelmäßig gelesen wird – keine persönliche Adresse.",
+      "languages": "So wissen Forschende, in welcher Sprache sie Ihnen schreiben können. Englisch wird fast überall verstanden.",
+      "links": "Links zu weiteren Informationen verbessern die Meldungen. Haben Sie eine Seite nicht, lassen Sie das Feld einfach leer – Sie können es später ergänzen.",
+      "validity": "Die Datei braucht ein Ablaufdatum, damit sich niemand auf veraltete Angaben verlässt. Ein Jahr ist üblich; Sie erhalten eine Kalender-Erinnerung.",
+      "sign": "Ein Siegel beweist, dass die Datei wirklich von Ihnen stammt. Empfohlen – der Schlüssel entsteht im nächsten Schritt per Klick.",
+      "summary": "Prüfen Sie den Inhalt. Alles lässt sich später im Editor ändern."
+    },
+    "domain": "Website-Adresse",
+    "domainHint": "Nur die Domain, z. B. ihre-firma.de – ohne https:// und ohne Pfad.",
+    "email": "E-Mail-Adresse für Sicherheitsmeldungen",
+    "emailHint": "z. B. security@ihre-firma.de. Sie wird veröffentlicht.",
+    "form": "Webformular für Meldungen",
+    "formHint": "Falls Sie ein Meldeformular auf Ihrer Website haben.",
+    "phone": "Telefonnummer",
+    "phoneHint": "Internationales Format mit Ländervorwahl, z. B. +49 89 1234567. Nur, wenn wirklich jemand abhebt.",
+    "policy": "Offenlegungsrichtlinie (Disclosure Policy)",
+    "policyHint": "Ihre Regeln: was getestet werden darf, wie Sie reagieren, ob Sie auf rechtliche Schritte verzichten (Safe Harbor).",
+    "acknowledgments": "Danke-Seite (Hall of Fame)",
+    "acknowledgmentsHint": "Wo Sie Forschenden öffentlich danken.",
+    "hiring": "Jobs im Sicherheitsteam",
+    "hiringHint": "Stellenangebote in Ihrem Sicherheitsteam.",
+    "csaf": "CSAF-Provider-Metadaten",
+    "csafHint": "Nur wenn Sie maschinenlesbare Sicherheitshinweise (CSAF 2.0) veröffentlichen. Die meisten Organisationen lassen das leer.",
+    "lang": {
+      "en": "Englisch",
+      "de": "Deutsch",
+      "fr": "Französisch",
+      "es": "Spanisch",
+      "it": "Italienisch",
+      "nl": "Niederländisch",
+      "pl": "Polnisch",
+      "pt": "Portugiesisch",
+      "ja": "Japanisch",
+      "zh": "Chinesisch"
+    },
+    "validity": {
+      "year": {
+        "title": "1 Jahr (empfohlen)",
+        "text": "Die übliche Wahl. Einmal im Jahr erneuern."
+      },
+      "half": {
+        "title": "6 Monate",
+        "text": "Für Organisationen, deren Kontakte sich oft ändern."
+      },
+      "quarter": {
+        "title": "3 Monate",
+        "text": "Sehr kurz – nur, wenn Sie die Erneuerung automatisieren."
+      }
+    },
+    "signYes": {
+      "title": "Ja, Siegel hinzufügen (empfohlen)",
+      "text": "Sie kommen zum Schritt Signieren. Ein Schlüssel entsteht per Klick; bewahren Sie die heruntergeladene Schlüsseldatei und die Passphrase sicher auf."
+    },
+    "signNo": {
+      "title": "Nein, jetzt nicht",
+      "text": "Die Datei funktioniert auch ohne Siegel. Sie können jederzeit später signieren."
+    },
+    "summaryLead": "Zeilen mit # sind Erklärungen für Lesende; jede verweist auf den Abschnitt im Standard (RFC 9116).",
+    "nextSign": "Als Nächstes: Schlüssel erstellen und Datei signieren. Danach herunterladen und auf Ihre Website stellen.",
+    "nextPublish": "Als Nächstes: Datei herunterladen und auf Ihre Website stellen – eine Anleitung ist dabei.",
+    "doneSign": "Ihre security.txt ist fertig. Erstellen Sie jetzt links einen Schlüssel und signieren Sie die Datei.",
+    "donePublish": "Ihre security.txt ist fertig. Laden Sie sie herunter und folgen Sie der Anleitung.",
+    "errDomain": "Bitte eine Website-Adresse wie ihre-firma.de eingeben.",
+    "errEmail": "Bitte eine gültige E-Mail-Adresse eingeben, z. B. security@ihre-firma.de.",
+    "errPhone": "Die Telefonnummer scheint zu kurz zu sein. Bitte internationales Format verwenden, z. B. +49 89 1234567.",
+    "errLanguages": "Bitte mindestens eine Sprache auswählen.",
+    "short": "Assistent"
+  }
+}

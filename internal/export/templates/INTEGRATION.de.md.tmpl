@@ -1,0 +1,44 @@
+# security.txt für {{.Domain}} veröffentlichen
+
+Erstellt mit security-txt-editor am {{.Generated}}.
+{{- if .Signed}} Die Datei ist mit OpenPGP **signiert**.{{else}} Die Datei ist **nicht signiert**.{{end}}
+
+## 1. Inhalt dieses Pakets
+
+| Datei | Zweck |
+|-------|-------|
+| `.well-known/security.txt` | Die zu veröffentlichende Datei. Nach dem Signieren nicht mehr bearbeiten – jede Änderung macht die Signatur ungültig. |
+{{- if .KeyFile}}
+| `{{.KeyFile}}` | Ihr **öffentlicher** OpenPGP-Schlüssel. Unter der URL aus dem Feld `Encryption` veröffentlichen. |
+{{- end}}
+| `server-configs/` | Fertige Konfigurationen für nginx, Apache, IIS, Caddy, lighttpd, HAProxy, Express und statisches Hosting. |
+
+## 2. Anforderungen aus RFC 9116
+
+1. Bereitstellung unter `https://{{.Domain}}/.well-known/security.txt` (**HTTPS ist Pflicht**).
+2. Header `Content-Type: text/plain; charset=utf-8` senden.
+3. Optional den alten Pfad `/security.txt` auf die Well-Known-URI umleiten.
+4. `Expires` muss in der Zukunft liegen – **Datei vor {{if .Expires}}{{.Expires}}{{else}}Ablauf{{end}} erneuern** (idealerweise weniger als ein Jahr im Voraus).
+5. Jede `Canonical`-URI muss auf den tatsächlichen Veröffentlichungsort zeigen.
+
+## 3. Installation
+
+Passende Konfiguration in `server-configs/` wählen, `security.txt` in den Ordner `.well-known`
+im Document Root kopieren, das Snippet in die HTTPS-Site-Konfiguration übernehmen und den Server neu laden.
+
+## 4. Prüfen
+
+    curl -sI https://{{.Domain}}/.well-known/security.txt   # erwartet: 200 + text/plain; charset=utf-8
+{{- if .Signed}}
+    curl -s https://{{.Domain}}/.well-known/security.txt | gpg --verify
+{{- end}}
+
+Alternativ den Reiter **Online prüfen** im security-txt-editor oder die CLI verwenden:
+
+    security-txt-editor check {{.Domain}}
+
+## 5. Aktuell halten
+
+* 30 Tage vor `Expires` eine Kalender-Erinnerung setzen.
+* Den **privaten** Schlüssel niemals veröffentlichen. Schlüssel und Passphrase im Passwortmanager oder HSM aufbewahren.
+* Nach jeder Änderung: neu signieren, hochladen, prüfen.

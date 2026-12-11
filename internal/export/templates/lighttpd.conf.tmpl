@@ -1,0 +1,13 @@
+# security.txt (RFC 9116) for {{.Domain}} — lighttpd 1.4
+# Copy security.txt to {{.Webroot}}/.well-known/security.txt.
+
+server.modules += ( "mod_redirect", "mod_setenv" )
+
+$HTTP["url"] == "/.well-known/security.txt" {
+    mimetype.assign = ( "" => "text/plain; charset=utf-8" )
+    setenv.add-response-header = ( "X-Content-Type-Options" => "nosniff" )
+}
+
+# Legacy location: permanently redirect to the well-known URI (RFC 9116 §3).
+url.redirect = ( "^/security\.txt$" => "/.well-known/security.txt" )
+url.redirect-code = 301

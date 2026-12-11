@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  security.txt (RFC 9116) for {{.Domain}} — Microsoft IIS 10
+  1. Create the folder {{.WebrootWindows}}\.well-known
+  2. Copy security.txt into it
+  3. Save THIS file as {{.WebrootWindows}}\.well-known\web.config
+  The legacy redirect at the end of this file belongs in the site's root
+  web.config and requires the IIS URL Rewrite module.
+-->
+<configuration>
+  <system.webServer>
+    <staticContent>
+      <remove fileExtension=".txt" />
+      <mimeMap fileExtension=".txt" mimeType="text/plain; charset=utf-8" />
+{{- if .KeyFile}}
+      <remove fileExtension=".asc" />
+      <mimeMap fileExtension=".asc" mimeType="application/pgp-keys" />
+{{- end}}
+    </staticContent>
+    <httpProtocol>
+      <customHeaders>
+        <add name="X-Content-Type-Options" value="nosniff" />
+      </customHeaders>
+    </httpProtocol>
+  </system.webServer>
+</configuration>
+
+<!-- Root web.config (site level): redirect the legacy location.
+<configuration>
+  <system.webServer>
+    <rewrite>
+      <rules>
+        <rule name="security.txt legacy location" stopProcessing="true">
+          <match url="^security\.txt$" />
+          <action type="Redirect" url="/.well-known/security.txt" redirectType="Permanent" />
+        </rule>
+      </rules>
+    </rewrite>
+  </system.webServer>
+</configuration>
+-->

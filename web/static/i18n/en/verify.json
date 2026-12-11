@@ -1,0 +1,49 @@
+{
+  "title": "Verify a signature",
+  "lead": "Check a signed security.txt the way a security researcher would: is the signature valid, was it made by the expected key, and is the content RFC 9116 compliant?",
+  "input": {
+    "text": "Signed security.txt",
+    "textPh": "-----BEGIN PGP SIGNED MESSAGE-----\nHash: SHA512\n\nContact: mailto:security@example.com\n…",
+    "textHint": "Paste the complete file including the BEGIN/END lines, or load it from disk.",
+    "key": "Public key",
+    "keyPh": "-----BEGIN PGP PUBLIC KEY BLOCK-----\n…\n-----END PGP PUBLIC KEY BLOCK-----",
+    "keyHint": "Usually the key linked in the file's Encryption field. Only the public key is needed.",
+    "load": "Load file",
+    "useSigned": "Use last signed file",
+    "useKey": "Use current key"
+  },
+  "run": "Verify signature",
+  "privacy": "Verification runs locally; nothing is uploaded.",
+  "result": {
+    "valid": "Signature valid",
+    "validText": "The file was signed with the supplied key and has not been modified since.",
+    "invalid": "Signature invalid",
+    "invalidText": "The signature could not be confirmed with the supplied key.",
+    "signer": "Signer",
+    "fingerprint": "Fingerprint",
+    "keyId": "Key ID",
+    "signedAt": "Signed on",
+    "hash": "Hash algorithm"
+  },
+  "reasons": {
+    "unknownKey": "The file was signed by key {keyId}, which is not the key you supplied. Make sure you supplied the publisher's signing key.",
+    "modified": "The content was changed after signing. Even one changed character invalidates the signature.",
+    "expired": "The signing key or the signature has expired."
+  },
+  "warnings": {
+    "trailing": "There is content after the signature block. It is NOT protected by the signature and may have been added by someone else.",
+    "leading": "There is content before the signed message. It is NOT protected by the signature."
+  },
+  "severity": { "error": "Error", "warning": "Warning", "info": "Info" },
+  "findings": {
+    "title": "RFC 9116 findings",
+    "none": "No issues — the content complies with RFC 9116.",
+    "line": "Line {line}:",
+    "content": "Show verified content"
+  },
+  "errors": {
+    "noText": "Paste or load a signed security.txt first.",
+    "noKey": "Paste or load the public key first."
+  },
+  "loaded": "Content loaded into the editor."
+}

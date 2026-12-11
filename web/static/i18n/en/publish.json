@@ -1,0 +1,124 @@
+{
+  "title": "Publish your security.txt",
+  "lead": "Download the final file, your public key or a complete bundle with ready-made web server configurations — then put it online and test it.",
+  "testDeployment": "Test the deployment",
+  "location": { "label": "Publish the file at" },
+  "downloads": {
+    "empty": "There is nothing to download yet — create the file in the editor first.",
+    "savedSigned": "Signed security.txt downloaded",
+    "savedUnsigned": "Unsigned security.txt downloaded",
+    "signedNote": "Signed and up to date. Do not edit the file after downloading — any change breaks the signature.",
+    "unsignedNote": "This file is not signed. A signature proves to researchers that the file is authentic.",
+    "staleNote": "The document changed after signing. The download contains the unsigned current version — sign it again.",
+    "goSign": "Go to signing",
+    "txt": {
+      "title": "security.txt",
+      "text": "The file to upload to your web server under /.well-known/.",
+      "button": "Download security.txt",
+      "buttonSigned": "Download signed security.txt"
+    },
+    "key": {
+      "title": "Public key",
+      "text": "Lets researchers encrypt their reports and verify your signature.",
+      "button": "Download public key",
+      "where": "Upload it as {file} to the URL referenced in your Encryption field.",
+      "none": "No key loaded. Create or import one in the Sign step."
+    },
+    "zip": {
+      "title": "Deployment bundle",
+      "text": "Everything in one ZIP archive, ready to hand over to your web team.",
+      "button": "Download ZIP bundle",
+      "contents": [
+        ".well-known/security.txt",
+        "public key (if loaded)",
+        "server-configs/ for 8 platforms",
+        "INTEGRATION.md in English and German"
+      ],
+      "done": "Bundle downloaded"
+    }
+  },
+  "guidesTitle": "Web server integration",
+  "guides": {
+    "nginx": {
+      "intro": "nginx serves the file as a static resource. The exact-match location blocks set the mandatory Content-Type and redirect the legacy path.",
+      "steps": [
+        "Create the folder .well-known in your document root and copy security.txt into it.",
+        "Add the location blocks to the HTTPS server block of your site.",
+        "Run nginx -t to validate the configuration, then reload nginx.",
+        "Test the deployment with the Check online step."
+      ]
+    },
+    "apache": {
+      "intro": "Apache httpd 2.4 needs mod_alias and mod_headers. The configuration works in a VirtualHost or — with AllowOverride FileInfo — in a .htaccess file.",
+      "steps": [
+        "Copy security.txt to <DocumentRoot>/.well-known/security.txt.",
+        "Add the snippet to the <VirtualHost *:443> block of your site (or to .htaccess).",
+        "Make sure no rule blocks dot-directories such as /.well-known/.",
+        "Run apachectl configtest and reload Apache."
+      ]
+    },
+    "iis": {
+      "intro": "Microsoft IIS serves .txt files by default, but not always with the right charset. A web.config inside the .well-known folder fixes this without touching the rest of the site.",
+      "steps": [
+        "Create the folder .well-known in the site root (e.g. C:\\inetpub\\wwwroot).",
+        "Copy security.txt and the downloaded web.config into that folder.",
+        "Optional: add the commented <rewrite> rule to the root web.config (requires the URL Rewrite module) to redirect /security.txt.",
+        "Recycle the application pool or run iisreset if changes are not picked up."
+      ]
+    },
+    "caddy": {
+      "intro": "Caddy obtains TLS certificates automatically. A handle block serves the file with the correct headers; redir covers the legacy location.",
+      "steps": [
+        "Copy security.txt to <root>/.well-known/security.txt.",
+        "Merge the snippet into the site block of your Caddyfile.",
+        "Run caddy validate, then caddy reload."
+      ]
+    },
+    "lighttpd": {
+      "intro": "lighttpd needs mod_redirect and mod_setenv. A URL conditional sets the Content-Type just for security.txt.",
+      "steps": [
+        "Copy security.txt to <document-root>/.well-known/security.txt.",
+        "Add the snippet to lighttpd.conf (or a file in conf.d/).",
+        "Validate with lighttpd -t -f /etc/lighttpd/lighttpd.conf and restart the service."
+      ]
+    },
+    "haproxy": {
+      "intro": "HAProxy 2.2+ can answer the request itself with http-request return — handy when it is the only component facing the internet.",
+      "steps": [
+        "Copy security.txt to /etc/haproxy/security.txt.",
+        "Add the two http-request lines to your HTTPS frontend.",
+        "Validate with haproxy -c -f /etc/haproxy/haproxy.cfg and reload.",
+        "Remember: HAProxy reads the file at startup — reload after every update."
+      ]
+    },
+    "express": {
+      "intro": "For Node.js applications an Express route delivers the file with the right headers, independent of any static file middleware.",
+      "steps": [
+        "Place security.txt next to your server file (or adjust the path).",
+        "Register both routes before any catch-all or 404 handler.",
+        "Redeploy or restart the application."
+      ]
+    },
+    "static": {
+      "intro": "Static hosting platforms such as GitHub Pages, Netlify, Cloudflare Pages, Amazon S3 or Azure Static Web Apps each need a small tweak so the .well-known folder is published with the right Content-Type.",
+      "steps": [
+        "Put security.txt into .well-known/ inside the published folder.",
+        "Apply the platform-specific setting from the guide below.",
+        "Deploy and test the result with Check online."
+      ]
+    }
+  },
+  "checklist": {
+    "title": "RFC 9116 deployment checklist",
+    "items": [
+      { "title": "HTTPS only", "text": "Serve the file over HTTPS with a valid certificate. Plain HTTP is not compliant." },
+      { "title": "text/plain; charset=utf-8", "text": "The Content-Type must be text/plain with charset=utf-8." },
+      { "title": "Standard location", "text": "Publish at /.well-known/security.txt. Redirecting the legacy /security.txt there is optional." },
+      { "title": "Matching Canonical", "text": "Every Canonical URI should point to where the file is really published — otherwise the signature can be replayed elsewhere." },
+      { "title": "Expiry under one year", "text": "Keep Expires less than a year ahead and set a calendar reminder 30 days before expiry." },
+      { "title": "Public key reachable", "text": "The Encryption URL must deliver your public key — and only the public key." },
+      { "title": "Never publish the private key", "text": "Keep the private key and its passphrase in a password manager or HSM, never on the web server." },
+      { "title": "Re-sign after every change", "text": "Editing a signed file breaks the signature. Change it here, sign again, upload, check." }
+    ]
+  }
+}

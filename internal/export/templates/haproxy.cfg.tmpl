@@ -1,0 +1,10 @@
+# security.txt (RFC 9116) for {{.Domain}} — HAProxy ≥ 2.2
+# HAProxy serves the file itself; no backend is involved. HAProxy reads the
+# file at startup, so reload it after every update. Copy security.txt to
+# /etc/haproxy/security.txt and add these lines to your HTTPS frontend.
+# Test with: haproxy -c -f /etc/haproxy/haproxy.cfg
+
+frontend https-in
+    # bind :443 ssl crt /etc/haproxy/certs/{{.Domain}}.pem
+    http-request return status 200 content-type "text/plain; charset=utf-8" file /etc/haproxy/security.txt hdr X-Content-Type-Options nosniff if { path /.well-known/security.txt }
+    http-request redirect location /.well-known/security.txt code 301 if { path /security.txt }

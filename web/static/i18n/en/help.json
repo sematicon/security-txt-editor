@@ -1,0 +1,45 @@
+{
+  "readRfc": "Read RFC 9116",
+  "field": { "details": "What it means", "examples": "Examples", "tips": "Good practice" },
+  "shortcuts": { "title": "Keyboard shortcuts", "undo": "Undo the last change", "redo": "Redo", "save": "Download the current security.txt", "close": "Close this panel" },
+  "topics": {
+    "editor": {
+      "title": "Editing security.txt",
+      "sections": [
+        { "h": "What is security.txt?", "p": "A small text file at https://your-domain/.well-known/security.txt that tells security researchers how to report vulnerabilities to you. It is standardized in RFC 9116 and expected by researchers, customers, auditors and increasingly by regulators (e.g. NIS2, EU Cyber Resilience Act)." },
+        { "h": "Required and optional", "list": ["Contact (at least one) and Expires (exactly one) are required.", "Everything else is optional: Encryption, Policy, Canonical, Preferred-Languages, Acknowledgments, Hiring and CSAF.", "Comments (lines starting with #) are ignored by machines and help human readers."] },
+        { "h": "How the editor helps", "list": ["Every field shows a short explanation; the ? button opens the full explanation.", "Example chips insert a valid sample value with one click.", "The document on the right is validated live; click a finding to jump to the field.", "Switch the document to Source to edit the raw text or paste an existing file.", "Your draft is saved in this browser automatically. Keys are never saved."] }
+      ]
+    },
+    "sign": {
+      "title": "Signing with OpenPGP",
+      "sections": [
+        { "h": "Why sign?", "p": "A signature proves that the file really comes from you and was not changed. Readers verify it with your public key. RFC 9116 recommends signing with an OpenPGP cleartext signature — the file stays readable for humans." },
+        { "h": "Keys", "list": ["Create a new key (Ed25519 is modern and compact) or use an existing private key, e.g. exported from GnuPG with gpg --export-secret-keys --armor.", "Generated private keys are protected by your passphrase and only kept in memory while this page is open.", "Download the private key and back it up, e.g. in a password manager. Publish only the public key."] },
+        { "h": "Order matters", "p": "Sign last: every later change — even a comment — invalidates the signature. The editor warns you when the document changed after signing." }
+      ]
+    },
+    "verify": {
+      "title": "Verifying a signed file",
+      "sections": [
+        { "h": "What is checked", "list": ["That the signature matches the content exactly.", "Which key made the signature and when.", "Whether content outside the signed block exists (it would not be protected)."] },
+        { "h": "Command line", "p": "Anyone can verify your file with GnuPG: import the public key with gpg --import key.asc, then run gpg --verify security.txt." }
+      ]
+    },
+    "online": {
+      "title": "Checking a published file",
+      "sections": [
+        { "h": "What you can enter", "list": ["A domain such as example.com — the check tries /.well-known/security.txt and then /security.txt.", "An exact URL for custom locations, e.g. https://example.com/files/security.txt.", "A staging server such as http://localhost:8080 — plain HTTP is allowed for testing but flagged."] },
+        { "h": "What is checked", "list": ["HTTPS, status code, redirects and the Content-Type text/plain; charset=utf-8.", "RFC 9116 compliance of the content, expiry and Canonical match.", "The OpenPGP signature, using the key from the Encryption field or a key you provide."] },
+        { "h": "Privacy and safety", "p": "The check runs from this computer. Keys referenced inside a fetched file are only downloaded from public HTTPS addresses, never from your internal network." }
+      ]
+    },
+    "publish": {
+      "title": "Publishing on your web server",
+      "sections": [
+        { "h": "Requirements", "list": ["Serve the file at /.well-known/security.txt over HTTPS.", "Send Content-Type: text/plain; charset=utf-8.", "Optionally redirect /security.txt to the well-known location.", "Publish the public key at the URL in your Encryption field."] },
+        { "h": "Bundle", "p": "The ZIP bundle contains the file, your public key, configuration snippets for common web servers and an integration guide in English and German." }
+      ]
+    }
+  }
+}

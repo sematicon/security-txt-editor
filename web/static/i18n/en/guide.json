@@ -1,0 +1,375 @@
+{
+  "nav": {
+    "page": "This page",
+    "quickstart": "Quick start",
+    "glossary": "Glossary",
+    "faq": "Problems & FAQ",
+    "welcome": "Welcome tour"
+  },
+  "welcome": {
+    "eyebrow": "Welcome to security.txt Studio",
+    "title": "Your security contact in 10 minutes",
+    "lead": "A security.txt is a small text file on your website. It tells people who discover a security problem how to reach you, so they report it to you instead of posting it publicly. This tool builds the file for you, step by step. You don't need technical knowledge.",
+    "needTitle": "What you need",
+    "need": [
+      "An email address where your team receives security reports (e.g. security@your-company.com).",
+      "About 10 minutes.",
+      "Someone who can upload one file to your website — you, your IT or your web agency. The tool creates instructions you can simply forward to them."
+    ],
+    "stepsTitle": "How it works",
+    "steps": [
+      {
+        "t": "Fill in",
+        "d": "Enter your contact details. Everything is explained; red marks show what is missing."
+      },
+      {
+        "t": "Sign",
+        "d": "Optional but recommended: a digital seal proves the file is really from you. One click creates the key."
+      },
+      {
+        "t": "Verify",
+        "d": "Double-check the seal — exactly as a researcher would."
+      },
+      {
+        "t": "Check online",
+        "d": "After uploading, test your website: is the file found and correct?"
+      },
+      {
+        "t": "Publish",
+        "d": "Download the file and step-by-step instructions for your web server."
+      }
+    ],
+    "startTitle": "How do you want to start?",
+    "startNew": "Start the assistant",
+    "startNewHint": "Recommended: 6 simple questions and your file is ready.",
+    "startFile": "Open a file from my computer",
+    "startFileHint": "You already have a security.txt and want to change it.",
+    "startUrl": "Load it from my website",
+    "startUrlHint": "Fetch the file that is already online, e.g. to renew it.",
+    "privacy": "Everything runs on this computer. Your data, keys and passwords are never sent anywhere.",
+    "dontShow": "Don't show this again (open it any time via the ? button)",
+    "close": "Just look around",
+    "more": "New to security.txt? Read the short introduction in the handbook."
+  },
+  "quickstart": {
+    "title": "Quick start — step by step",
+    "sections": [
+      {
+        "h": "1. Fill in your details (Edit)",
+        "list": [
+          "Replace security@example.com with your real security email address. Use a team mailbox, not a personal one.",
+          "Check the date in \"Expires\": the file must be renewed before this date. Just under one year is a good choice.",
+          "Everything else is optional. Click the ? on any field for a plain-language explanation.",
+          "Red marks mean something must be fixed; amber ones are tips. The preview on the right shows the finished file."
+        ]
+      },
+      {
+        "h": "2. Add a digital seal (Sign) — recommended",
+        "list": [
+          "Click \"Create new key\", enter your organization name and email, and choose a long passphrase (a sentence of several words).",
+          "Important: download the private key and save it together with the passphrase in your password manager. You need both again next year.",
+          "Enter the passphrase in the right panel and click \"Sign security.txt\"."
+        ]
+      },
+      {
+        "h": "3. Upload the files (Publish)",
+        "list": [
+          "Download the security.txt (and your public key, if you signed).",
+          "Upload security.txt to the .well-known folder on your website — the address must be https://your-domain/.well-known/security.txt.",
+          "Not your job? Download the ZIP bundle and send it to your IT or web agency. It contains instructions for all common web servers."
+        ]
+      },
+      {
+        "h": "4. Test it (Check online)",
+        "list": [
+          "Enter your domain, e.g. your-company.com, and click \"Check now\".",
+          "Green means everything is fine. For anything red, the report says exactly what to do."
+        ]
+      },
+      {
+        "h": "5. Don't forget to renew",
+        "list": [
+          "Download the calendar reminder next to the Expires date. 30 days before expiry, load the file from your website (\"Load from URL\"), extend the date, sign again and upload it."
+        ]
+      }
+    ]
+  },
+  "glossary": {
+    "title": "Glossary — the technical terms explained",
+    "terms": [
+      {
+        "term": "security.txt",
+        "def": "A small text file on your website that tells security researchers how to report vulnerabilities to you. Defined in the internet standard RFC 9116."
+      },
+      {
+        "term": "RFC 9116",
+        "def": "The official internet standard that describes security.txt. This tool follows it and checks your file against it automatically."
+      },
+      {
+        "term": ".well-known",
+        "def": "A special folder on websites for standard files. Your file belongs at https://your-domain/.well-known/security.txt. The dot at the start of the name is important."
+      },
+      {
+        "term": "HTTPS",
+        "def": "The encrypted connection of a website (the padlock in the browser). The standard requires that security.txt be delivered via HTTPS."
+      },
+      {
+        "term": "Field",
+        "def": "One line of the file, e.g. \"Contact: mailto:security@example.com\". Name, colon, value."
+      },
+      {
+        "term": "Contact",
+        "def": "How people reach you: an email address (mailto:), a web form (https://) or a phone number (tel:). Required."
+      },
+      {
+        "term": "Expires",
+        "def": "The date after which the file is outdated. Required. Keep it under one year and renew in time."
+      },
+      {
+        "term": "Canonical",
+        "def": "The address where this file officially lives. Prevents copies on other websites from being misused."
+      },
+      {
+        "term": "Policy",
+        "def": "Link to your rules for reporting vulnerabilities (what may be tested, how you respond)."
+      },
+      {
+        "term": "CSAF",
+        "def": "Common Security Advisory Framework: a standard for publishing security advisories in machine-readable form. The CSAF field links to your provider-metadata.json. Only needed if you publish such advisories."
+      },
+      {
+        "term": "OpenPGP / PGP",
+        "def": "A widely used method for digital signatures and encryption, e.g. for email. Used here to seal your security.txt."
+      },
+      {
+        "term": "Signature (digital seal)",
+        "def": "Proves that the file comes from you and has not been altered. Like a seal on an envelope."
+      },
+      {
+        "term": "Key pair",
+        "def": "Two matching files: the private key (secret, for you only — creates signatures) and the public key (for everyone — checks signatures and lets people send you encrypted reports)."
+      },
+      {
+        "term": "Private key",
+        "def": "The secret half of your key pair. Keep it safe, never publish it, never send it by email. Store it with the passphrase in your password manager."
+      },
+      {
+        "term": "Public key",
+        "def": "The shareable half. You upload it to your website (e.g. as pgp-key.asc) and point to it with the Encryption field."
+      },
+      {
+        "term": "Passphrase",
+        "def": "The password that protects your private key. Use a long sentence. It cannot be recovered if lost."
+      },
+      {
+        "term": "Fingerprint",
+        "def": "A unique 40- or 64-character ID of a key, like a serial number. Used to make sure you have the right key."
+      },
+      {
+        "term": "Encryption",
+        "def": "Field pointing to your public key, so researchers can send you confidential reports that only you can read."
+      },
+      {
+        "term": "Content-Type",
+        "def": "The label a web server puts on a file. For security.txt it must be text/plain. The online check tests this."
+      },
+      {
+        "term": "Redirect",
+        "def": "When a web address automatically forwards to another one. Allowed, but it must stay on HTTPS."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Problems & frequently asked questions",
+    "sections": [
+      {
+        "h": "\"Sign\" is grayed out",
+        "p": "Signing needs three things: a key (create or load one on the left), a file without red errors (go back to Edit and fix the red items) and your passphrase."
+      },
+      {
+        "h": "\"Wrong passphrase\"",
+        "p": "The passphrase must match the one chosen when the key was created — exactly, including upper/lower case and spaces. If it is lost, create a new key; the old signature stays valid until you replace the file."
+      },
+      {
+        "h": "Online check: \"not found\" (HTTP 404)",
+        "p": "The file is not at the expected address. Check that the folder is called .well-known (with a dot at the start) and the file security.txt (all lowercase), and that it was uploaded to the website's main folder."
+      },
+      {
+        "h": "Online check: wrong Content-Type",
+        "p": "The web server sends the file with the wrong label. The Publish step contains a one-line setting for your web server (nginx, Apache, IIS and others) — forward it to your IT."
+      },
+      {
+        "h": "Online check: \"differs from the editor\"",
+        "p": "The file on the website is older than the one in the editor. Upload the new file again (and clear any website cache)."
+      },
+      {
+        "h": "Signature invalid after uploading",
+        "p": "The file was changed after signing — often by an editor or upload tool that changes line breaks or adds text. Upload the downloaded file unchanged, preferably via FTP/SFTP in binary mode."
+      },
+      {
+        "h": "Do I really have to sign?",
+        "p": "No, the standard only recommends it. But a signature makes your file more trustworthy and protects against forgeries. With this tool it takes about a minute."
+      },
+      {
+        "h": "I lost the private key",
+        "p": "Create a new key, sign again and upload both the new security.txt and the new public key. Delete the old public key from your website."
+      },
+      {
+        "h": "The file expired",
+        "p": "Load it with \"Load from URL\", choose a new date under Expires, sign again and upload it. Use the calendar reminder so this does not happen again."
+      },
+      {
+        "h": "Is my data sent to the internet?",
+        "p": "No. The tool runs only on this computer. It only contacts the internet when you explicitly check a website or its links — and then only reads public files."
+      },
+      {
+        "h": "Where is my work saved?",
+        "p": "Your draft is saved automatically in this browser on this computer. Keys and passphrases are never saved — download and keep the key yourself."
+      }
+    ]
+  },
+  "handbook": {
+    "title": "Handbook",
+    "lead": "Everything about security.txt and this tool — explained in plain language. Use the search or the table of contents.",
+    "search": "Search the handbook, e.g. passphrase, 404, Expires…",
+    "noResults": "Nothing found. Try another word, e.g. \"key\" or \"upload\".",
+    "toc": "Contents",
+    "toEditor": "Go to the editor",
+    "openStep": "Open this step",
+    "open": "Open the full handbook",
+    "chapters": {
+      "start": "Getting started",
+      "quickstart": "Quick start",
+      "steps": "The five steps in detail",
+      "fields": "All fields explained",
+      "servers": "Web server setup (nginx, Apache, IIS…)",
+      "glossary": "Glossary",
+      "faq": "Problems & FAQ",
+      "privacy": "Privacy & security of this tool",
+      "about": "About & shortcuts"
+    },
+    "serversIntro": "Hand these instructions to whoever runs your website. Each snippet makes the web server deliver security.txt correctly (right location, text/plain, HTTPS). The Publish step shows the same snippets filled in with your own domain, and the ZIP bundle contains them as files.",
+    "privacy": [
+      {
+        "h": "Runs only on your computer",
+        "p": "The tool is a small program on this computer that opens in your browser. It is not a website: your entries are not uploaded anywhere."
+      },
+      {
+        "h": "Keys and passphrases",
+        "list": [
+          "Keys are created on this computer and only kept in memory while the page is open.",
+          "Passphrases are never stored and are wiped after use.",
+          "The private key is never put into exports or the ZIP bundle — that is blocked on purpose."
+        ]
+      },
+      {
+        "h": "When the internet is contacted",
+        "list": [
+          "Only when you click \"Check now\", \"Check links\", \"Load from URL\" or a field's availability check.",
+          "Only public files are read (your security.txt, your public key, linked pages, CSAF metadata). For fingerprints, keys.openpgp.org is queried.",
+          "When checking other people's files, only public internet addresses are contacted, to protect your internal network."
+        ]
+      },
+      {
+        "h": "What is saved",
+        "p": "Only your draft (the text of the security.txt) and your settings (language, theme) are kept in this browser, so you can continue later. Clear your browser data to remove them."
+      }
+    ],
+    "about": "security.txt Studio {version} — an open-source editor for RFC 9116 security.txt files by sematicon AG. Create, sign, verify, check and publish your security contact."
+  },
+  "assistant": {
+    "open": "Step-by-step assistant",
+    "title": "security.txt assistant",
+    "back": "Back",
+    "next": "Next",
+    "create": "Create my security.txt",
+    "none": "leave empty if you don't have one",
+    "pages": {
+      "domain": "Website",
+      "contact": "Contact",
+      "languages": "Languages",
+      "links": "Links",
+      "validity": "Validity",
+      "sign": "Seal",
+      "summary": "Done"
+    },
+    "q": {
+      "domain": "What is the address of your website?",
+      "contact": "How can people reach your security team?",
+      "languages": "Which languages does your team understand?",
+      "links": "Do you have any of these pages? (all optional)",
+      "validity": "How long should the file be valid?",
+      "sign": "Do you want to add a digital seal (signature)?",
+      "summary": "All set — this is your security.txt"
+    },
+    "why": {
+      "domain": "The file will live on this website. We use it to fill in the correct addresses for you.",
+      "contact": "This is the most important part: anyone who finds a security problem will write to it. Use a team mailbox that is read regularly — not a personal address.",
+      "languages": "This tells researchers which languages they can write to you in. English is understood almost everywhere.",
+      "links": "Links to more information lead to better reports. If you don't have such a page, simply leave the field empty — you can add it later.",
+      "validity": "The file needs an expiry date so nobody relies on outdated information. Up to one year is recommended; you can download a calendar reminder.",
+      "sign": "A seal proves the file really comes from you. Recommended — creating the key takes one click in the next step.",
+      "summary": "Check the content. You can change everything later in the editor."
+    },
+    "domain": "Website address",
+    "domainHint": "Just the domain, e.g. your-company.com — without https:// and without a path.",
+    "email": "Email address for security reports",
+    "emailHint": "e.g. security@your-company.com. It will be published.",
+    "form": "Web form for reports",
+    "formHint": "If you have a reporting form on your website.",
+    "phone": "Phone number",
+    "phoneHint": "International format with country code, e.g. +49 89 1234567. Only if someone really answers.",
+    "policy": "Disclosure policy",
+    "policyHint": "Your rules: what may be tested, how you respond, whether you waive legal action (safe harbor).",
+    "acknowledgments": "Thank-you page (hall of fame)",
+    "acknowledgmentsHint": "Where you publicly thank researchers.",
+    "hiring": "Security jobs",
+    "hiringHint": "Job openings in your security team.",
+    "csaf": "CSAF provider metadata",
+    "csafHint": "Only if you publish machine-readable security advisories (CSAF 2.0). Most organizations leave this empty.",
+    "lang": {
+      "en": "English",
+      "de": "German",
+      "fr": "French",
+      "es": "Spanish",
+      "it": "Italian",
+      "nl": "Dutch",
+      "pl": "Polish",
+      "pt": "Portuguese",
+      "ja": "Japanese",
+      "zh": "Chinese"
+    },
+    "validity": {
+      "year": {
+        "title": "1 year (recommended)",
+        "text": "The usual choice. Renew once a year."
+      },
+      "half": {
+        "title": "6 months",
+        "text": "For organizations whose contacts change often."
+      },
+      "quarter": {
+        "title": "3 months",
+        "text": "Very short — only if you automate renewal."
+      }
+    },
+    "signYes": {
+      "title": "Yes, add a seal (recommended)",
+      "text": "You will be taken to the signing step. A key is created with one click; keep the downloaded key file and the passphrase safe."
+    },
+    "signNo": {
+      "title": "No, not now",
+      "text": "The file works without a seal. You can sign it any time later."
+    },
+    "summaryLead": "Lines starting with # are explanations for readers; each points to the relevant section of the standard (RFC 9116).",
+    "nextSign": "Next: create a key and sign the file. Then download it and put it on your website.",
+    "nextPublish": "Next: download the file and put it on your website — instructions are included.",
+    "doneSign": "Your security.txt is ready. Now create a key on the left and sign the file.",
+    "donePublish": "Your security.txt is ready. Download it and follow the instructions.",
+    "errDomain": "Please enter a website address like your-company.com.",
+    "errEmail": "Please enter a valid email address, e.g. security@your-company.com.",
+    "errPhone": "The phone number looks too short. Use the international format, e.g. +49 89 1234567.",
+    "errLanguages": "Please select at least one language.",
+    "short": "Assistant"
+  }
+}

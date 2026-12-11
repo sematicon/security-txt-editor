@@ -1,0 +1,159 @@
+{
+  "title": "Edit your security.txt",
+  "lead": "Fill in the fields. The preview on the right shows the finished file and what is still missing.",
+  "repeatable": "May appear several times",
+  "once": "At most once",
+  "toolbar": {
+    "undo": "Undo (Ctrl+Z)",
+    "redo": "Redo (Ctrl+Y)",
+    "open": "Open file",
+    "loadUrl": "Load from URL",
+    "checkLinks": "Check links",
+    "openMenu": "Open",
+    "more": "More actions",
+    "checkLinksHint": "Test every web address, the key and CSAF metadata"
+  },
+  "templates": {
+    "minimal": {
+      "title": "Minimal",
+      "desc": "Only the two required fields: Contact and Expires."
+    },
+    "recommended": {
+      "title": "Recommended",
+      "desc": "Contact, key, languages, Canonical, policy and acknowledgments."
+    },
+    "complete": {
+      "title": "Complete",
+      "desc": "Every registered field including CSAF, as used by mature security teams."
+    },
+    "empty": {
+      "title": "Start blank",
+      "desc": "Only the required fields, empty, to start from scratch."
+    }
+  },
+  "toast": {
+    "template": "Template applied — Ctrl+Z restores your previous content.",
+    "opened": "File loaded into the editor.",
+    "openedSigned": "Signed file loaded. The old signature was removed for editing — sign again in step 2.",
+    "removed": "{name} removed — Ctrl+Z to undo."
+  },
+  "header": {
+    "title": "security.txt for {domain} — how to report security vulnerabilities to us",
+    "standard": "Format: RFC 9116 \"A File Format to Aid in Security Vulnerability Disclosure\" — https://www.rfc-editor.org/rfc/rfc9116",
+    "location": "Official location: https://{domain}/.well-known/security.txt (RFC 9116 §3)",
+    "report": "Found a vulnerability? Please use one of the Contact channels below; encrypt sensitive details with our key (Encryption).",
+    "signed": "This file should be OpenPGP-signed (RFC 9116 §2.3) — verify the signature with our published public key.",
+    "insert": "Insert standard header",
+    "commentAll": "Add RFC comments to all fields",
+    "inserted": "Descriptive header with RFC references inserted.",
+    "commented": "{count} field(s) received an explanatory comment.",
+    "label": "File header comment",
+    "placeholder": "e.g. security.txt for example.com",
+    "hint": "Comment lines at the top of the file: what the file is, which standard it follows and where it lives. Each line becomes a # comment.",
+    "insertHint": "Describes the file and links RFC 9116",
+    "commentAllHint": "Explains every field with its RFC section"
+  },
+  "footer": {
+    "label": "Closing comment",
+    "placeholder": "e.g. Thank you for helping us keep our users safe.",
+    "hint": "Optional comment lines at the end of the file."
+  },
+  "emptyFields": "No fields yet. Add Contact and Expires from the list below.",
+  "card": {
+    "up": "Move up",
+    "down": "Move down",
+    "duplicate": "Add another field of this type",
+    "help": "Explain this field",
+    "remove": "Remove field",
+    "comment": "Comment above this field",
+    "commentPlaceholder": "Optional explanation for human readers",
+    "checkLink": "Check availability (web page, key, CSAF metadata)",
+    "more": "More actions",
+    "addComment": "Add comment",
+    "removeComment": "Remove comment"
+  },
+  "custom": {
+    "summary": "Extension field: allowed by RFC 9116, but consumers ignore fields they do not know.",
+    "badge": "Custom field",
+    "namePlaceholder": "Field-Name",
+    "nameLabel": "Field name",
+    "valuePlaceholder": "Value",
+    "short": "An extension field with a name of your choice.",
+    "ext": "Extension"
+  },
+  "palette": {
+    "button": "Add field"
+  },
+  "contact": {
+    "type": "Contact type",
+    "mail": "Email",
+    "web": "Web / form",
+    "phone": "Phone"
+  },
+  "expires": {
+    "time": "Time (UTC)",
+    "invalid": "Invalid date",
+    "validFor": "Valid for {days} days — until {date}",
+    "expired": "Expired on {date}",
+    "tooFar": "{days} days ahead — RFC 9116 recommends less than one year",
+    "soon": "Only {days} days left",
+    "q3m": "3 months",
+    "q6m": "6 months",
+    "q1y": "1 year",
+    "reminderHint": "Download a calendar reminder (.ics) for 30 days before expiry",
+    "reminderSummary": "Renew security.txt {domain}",
+    "reminderDescription": "The security.txt of {domain} expires on {date}. Update Expires, sign again, upload and run the online check."
+  },
+  "languages": {
+    "add": "Add language, e.g. en"
+  },
+  "encryption": {
+    "type": "Key reference type",
+    "url": "Key URL",
+    "fpr": "Fingerprint",
+    "dns": "DNS",
+    "fromKey": "Use my key's fingerprint"
+  },
+  "preview": {
+    "mode": "View mode",
+    "preview": "Preview",
+    "source": "Source",
+    "sourceLabel": "security.txt source text",
+    "downloadUnsigned": "Download (unsigned)",
+    "toSign": "Continue to signing",
+    "empty": "The document is empty."
+  },
+  "summary": {
+    "ok": "RFC 9116 compliant",
+    "warn": "Valid, with recommendations",
+    "error": "Not yet compliant",
+    "detail": "{fields} fields · checked live against RFC 9116"
+  },
+  "issues": {
+    "none": "No findings — everything looks good.",
+    "title": "Findings",
+    "line": "line {line}"
+  },
+  "seal": {
+    "signed": "Signed",
+    "stale": "Changed since signing"
+  },
+  "loadUrl": {
+    "title": "Load a published security.txt",
+    "intro": "Fetch the file from a running web server to edit, renew or re-sign it.",
+    "label": "Domain or URL",
+    "hint": "example.com tries /.well-known/security.txt and /security.txt; an exact URL loads that file, e.g. https://example.com/custom/security.txt or http://localhost:8080.",
+    "load": "Load",
+    "loaded": "Loaded from {url}"
+  },
+  "links": {
+    "ok": "All {total} links are reachable and valid.",
+    "warn": "{count} of {total} links have warnings — see the field cards.",
+    "failed": "{count} of {total} links are unavailable or invalid — see the field cards."
+  },
+  "drop": "Drop a security.txt file to open it",
+  "comments": {
+    "lines": "{count} line(s)",
+    "none": "empty"
+  }
+}

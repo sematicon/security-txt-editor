@@ -1,0 +1,118 @@
+{
+  "Contact": {
+    "title": "Contact — where to report",
+    "short": "Email, web form or phone number for vulnerability reports.",
+    "summary": "How security researchers reach you. Add one entry per channel; the first one is your preferred channel.",
+    "comment": "How to contact our security team",
+    "details": [
+      "Contact is the heart of security.txt and the only field besides Expires that is required. Every value is a URI: an email address (mailto:), a web page or form (https://) or a phone number (tel:).",
+      "If you list several Contact fields, their order expresses your preference: researchers try the first one first.",
+      "Web addresses must use HTTPS. Phone numbers must be written in international format, e.g. +49-89-1234567."
+    ],
+    "tips": [
+      "Use a team mailbox such as security@ instead of a personal address — people change roles.",
+      "A web form lets you ask for structured information (affected product, version, proof of concept).",
+      "Monitor the channel: an unanswered report is worse than no security.txt."
+    ]
+  },
+  "Expires": {
+    "title": "Expires — valid until",
+    "short": "Date after which the file must be considered outdated.",
+    "summary": "The date and time after which this file is stale. Required, exactly once. Recommended: less than one year ahead.",
+    "comment": "How long the information in this file is valid",
+    "details": [
+      "Expires protects researchers from outdated contact data. After this date, readers must treat the whole file as stale and should not rely on it.",
+      "The value is an RFC 3339 timestamp, e.g. 2027-12-31T23:00:00.000Z. The editor always writes UTC (the trailing Z)."
+    ],
+    "tips": [
+      "Pick a date less than one year ahead (RFC 9116 recommends this) and set a calendar reminder 30 days before it expires.",
+      "Renewing means: update Expires, re-sign, upload again — the online check confirms success."
+    ]
+  },
+  "Encryption": {
+    "title": "Encryption — key for confidential reports",
+    "short": "Where to find your OpenPGP key for encrypted reports.",
+    "summary": "Points to the OpenPGP key researchers should use to encrypt their report. Link to the key — never paste the key itself.",
+    "comment": "Our OpenPGP key",
+    "details": [
+      "Vulnerability reports often contain sensitive details. With an encryption key, researchers can send them confidentially by email.",
+      "Three forms are common: an https:// URL to the .asc key file, an openpgp4fpr: fingerprint that can be looked up on key servers, or a dns: reference to an OPENPGPKEY DNS record."
+    ],
+    "tips": [
+      "Publish the public key on your own HTTPS server, e.g. /.well-known/pgp-key.asc.",
+      "Use a dedicated key for the security team. The editor can create one in step 2.",
+      "The key used to sign security.txt may be the same — but it does not have to be."
+    ]
+  },
+  "Acknowledgments": {
+    "title": "Acknowledgments — hall of fame",
+    "short": "Page that thanks researchers who reported issues.",
+    "summary": "Link to a page where you publicly thank researchers for their reports.",
+    "comment": "Our security acknowledgments page",
+    "details": [
+      "Recognition is a strong motivation for researchers. A hall of fame signals that reports are welcome and appreciated.",
+      "The URL must use HTTPS."
+    ],
+    "tips": ["Ask researchers whether and how they want to be named before you list them."]
+  },
+  "Preferred-Languages": {
+    "title": "Preferred-Languages — report languages",
+    "short": "Languages your security team understands, e.g. en, de.",
+    "summary": "Comma-separated list of language tags (RFC 5646) your team prefers for reports. At most once.",
+    "comment": "Languages our security team speaks",
+    "details": [
+      "Language tags are short codes such as en (English), de (German), fr (French). Regional variants are allowed, e.g. de-CH.",
+      "Researchers may still write in other languages; this field only states your preference."
+    ],
+    "tips": ["English is the lingua franca of security research — include en unless your team cannot handle reports in English."]
+  },
+  "Canonical": {
+    "title": "Canonical — official location",
+    "short": "The URL(s) where this exact file is published.",
+    "summary": "The address(es) where this file officially lives. Strongly recommended for signed files.",
+    "comment": "Official location of this file",
+    "details": [
+      "Canonical tells readers where the file is supposed to be. If someone copies your signed file to another site, the mismatch becomes visible.",
+      "List every location you publish the file at, e.g. with and without www."
+    ],
+    "tips": [
+      "Use the full URL including /.well-known/security.txt.",
+      "Sign the file only after Canonical is complete — changing it later breaks the signature."
+    ]
+  },
+  "Policy": {
+    "title": "Policy — disclosure policy",
+    "short": "Your coordinated vulnerability disclosure (CVD) policy.",
+    "summary": "Link to your vulnerability disclosure policy: scope, rules, safe harbor and what researchers can expect.",
+    "comment": "Our security policy",
+    "details": [
+      "A good policy answers: what is in scope, what testing is allowed, how fast you respond, whether you offer safe harbor or rewards, and how disclosure is coordinated.",
+      "The URL must use HTTPS."
+    ],
+    "tips": ["Templates are available from disclose.io, CISA and the German BSI (CVD guidelines)."]
+  },
+  "Hiring": {
+    "title": "Hiring — security jobs",
+    "short": "Link to security-related job openings.",
+    "summary": "Link to job openings in your security team.",
+    "comment": "Security jobs we offer",
+    "details": ["Researchers who find issues in your systems are often exactly the people you want to hire."],
+    "tips": ["Link to a page that stays valid, not to a single job ad."]
+  },
+  "CSAF": {
+    "title": "CSAF — machine-readable advisories",
+    "short": "Your CSAF 2.0 provider-metadata.json.",
+    "summary": "Location of your CSAF provider metadata for machine-readable security advisories (CSAF 2.0).",
+    "comment": "Common Security Advisory Framework (CSAF 2.0) provider metadata",
+    "details": [
+      "The Common Security Advisory Framework (OASIS standard) lets customers process your security advisories automatically. The field must point to provider-metadata.json.",
+      "CSAF is registered in the IANA security.txt field registry and is increasingly expected by customers and regulators (e.g. EU Cyber Resilience Act)."
+    ],
+    "tips": ["The usual location is /.well-known/csaf/provider-metadata.json."]
+  },
+  "_custom": {
+    "title": "Extension field",
+    "summary": "An unregistered field. Allowed by RFC 9116, but consumers ignore fields they do not know.",
+    "details": ["Use extension fields sparingly. If you need a new standard field, it should be registered with IANA."]
+  }
+}

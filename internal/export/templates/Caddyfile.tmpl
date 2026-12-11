@@ -1,0 +1,21 @@
+# security.txt (RFC 9116) for {{.Domain}} — Caddy 2
+# Copy security.txt to {{.Webroot}}/.well-known/security.txt.
+# Caddy obtains and renews the TLS certificate automatically.
+
+{{.Domain}} {
+	handle /.well-known/security.txt {
+		root * {{.Webroot}}
+		header Content-Type "text/plain; charset=utf-8"
+		header X-Content-Type-Options "nosniff"
+		file_server
+	}
+	redir /security.txt /.well-known/security.txt permanent
+{{- if .KeyFile}}
+	handle /{{.KeyFile}} {
+		root * {{.Webroot}}
+		header Content-Type "application/pgp-keys"
+		file_server
+	}
+{{- end}}
+	# ... the rest of your site configuration ...
+}

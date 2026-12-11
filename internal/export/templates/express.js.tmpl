@@ -1,0 +1,12 @@
+// security.txt (RFC 9116) for {{.Domain}} — Node.js / Express
+// Add to your Express app. Copy security.txt next to this file (or adjust the path).
+const path = require("node:path");
+
+app.get("/.well-known/security.txt", (req, res) => {
+  res.set("Content-Type", "text/plain; charset=utf-8");
+  res.set("X-Content-Type-Options", "nosniff");
+  res.sendFile(path.join(__dirname, "security.txt"));
+});
+
+// Legacy location: permanently redirect to the well-known URI (RFC 9116 §3).
+app.get("/security.txt", (req, res) => res.redirect(301, "/.well-known/security.txt"));

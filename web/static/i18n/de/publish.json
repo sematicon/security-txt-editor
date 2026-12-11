@@ -1,0 +1,124 @@
+{
+  "title": "security.txt veröffentlichen",
+  "lead": "Laden Sie die fertige Datei, Ihren öffentlichen Schlüssel oder ein komplettes Paket mit fertigen Webserver-Konfigurationen herunter – stellen Sie die Datei dann online und testen Sie sie.",
+  "testDeployment": "Veröffentlichung prüfen",
+  "location": { "label": "Die Datei veröffentlichen unter" },
+  "downloads": {
+    "empty": "Noch nichts zum Herunterladen – erstellen Sie die Datei zuerst im Editor.",
+    "savedSigned": "Signierte security.txt heruntergeladen",
+    "savedUnsigned": "Unsignierte security.txt heruntergeladen",
+    "signedNote": "Signiert und aktuell. Bearbeiten Sie die Datei nach dem Herunterladen nicht mehr – jede Änderung macht die Signatur ungültig.",
+    "unsignedNote": "Diese Datei ist nicht signiert. Eine Signatur beweist Sicherheitsforschenden, dass die Datei echt ist.",
+    "staleNote": "Das Dokument wurde nach dem Signieren geändert. Der Download enthält die aktuelle, unsignierte Fassung – bitte erneut signieren.",
+    "goSign": "Zum Signieren",
+    "txt": {
+      "title": "security.txt",
+      "text": "Die Datei, die Sie unter /.well-known/ auf Ihren Webserver hochladen.",
+      "button": "security.txt herunterladen",
+      "buttonSigned": "Signierte security.txt herunterladen"
+    },
+    "key": {
+      "title": "Öffentlicher Schlüssel",
+      "text": "Damit können Sicherheitsforschende ihre Meldungen verschlüsseln und Ihre Signatur prüfen.",
+      "button": "Öffentlichen Schlüssel herunterladen",
+      "where": "Laden Sie ihn als {file} unter der URL aus Ihrem Encryption-Feld hoch.",
+      "none": "Kein Schlüssel geladen. Erstellen oder importieren Sie einen im Schritt „Signieren“."
+    },
+    "zip": {
+      "title": "Bereitstellungspaket",
+      "text": "Alles in einem ZIP-Archiv, bereit zur Übergabe an Ihr Web-Team.",
+      "button": "ZIP-Paket herunterladen",
+      "contents": [
+        ".well-known/security.txt",
+        "öffentlicher Schlüssel (falls geladen)",
+        "server-configs/ für 8 Plattformen",
+        "INTEGRATION.md auf Deutsch und Englisch"
+      ],
+      "done": "Paket heruntergeladen"
+    }
+  },
+  "guidesTitle": "Einbindung in den Webserver",
+  "guides": {
+    "nginx": {
+      "intro": "nginx liefert die Datei als statische Ressource aus. Die location-Blöcke mit exakter Übereinstimmung setzen den vorgeschriebenen Content-Type und leiten den alten Pfad um.",
+      "steps": [
+        "Im Document Root den Ordner .well-known anlegen und security.txt hineinkopieren.",
+        "Die location-Blöcke in den HTTPS-server-Block Ihrer Website einfügen.",
+        "Mit nginx -t die Konfiguration prüfen und nginx neu laden.",
+        "Die Veröffentlichung im Schritt „Online prüfen“ testen."
+      ]
+    },
+    "apache": {
+      "intro": "Apache httpd 2.4 benötigt mod_alias und mod_headers. Die Konfiguration funktioniert in einem VirtualHost oder – mit AllowOverride FileInfo – in einer .htaccess-Datei.",
+      "steps": [
+        "security.txt nach <DocumentRoot>/.well-known/security.txt kopieren.",
+        "Das Snippet in den <VirtualHost *:443> Ihrer Website (oder in die .htaccess) übernehmen.",
+        "Sicherstellen, dass keine Regel Punkt-Verzeichnisse wie /.well-known/ sperrt.",
+        "apachectl configtest ausführen und Apache neu laden."
+      ]
+    },
+    "iis": {
+      "intro": "Microsoft IIS liefert .txt-Dateien standardmäßig aus, aber nicht immer mit dem richtigen Zeichensatz. Eine web.config im Ordner .well-known behebt das, ohne den Rest der Website zu verändern.",
+      "steps": [
+        "Im Website-Stammverzeichnis (z. B. C:\\inetpub\\wwwroot) den Ordner .well-known anlegen.",
+        "security.txt und die heruntergeladene web.config in diesen Ordner kopieren.",
+        "Optional: die auskommentierte <rewrite>-Regel in die web.config im Stammverzeichnis übernehmen (benötigt das Modul „URL Rewrite“), um /security.txt umzuleiten.",
+        "Den Anwendungspool recyceln oder iisreset ausführen, falls Änderungen nicht übernommen werden."
+      ]
+    },
+    "caddy": {
+      "intro": "Caddy bezieht TLS-Zertifikate automatisch. Ein handle-Block liefert die Datei mit den richtigen Headern aus, redir deckt den alten Pfad ab.",
+      "steps": [
+        "security.txt nach <root>/.well-known/security.txt kopieren.",
+        "Das Snippet in den Site-Block Ihres Caddyfile übernehmen.",
+        "caddy validate ausführen, danach caddy reload."
+      ]
+    },
+    "lighttpd": {
+      "intro": "lighttpd benötigt mod_redirect und mod_setenv. Eine URL-Bedingung setzt den Content-Type nur für security.txt.",
+      "steps": [
+        "security.txt nach <document-root>/.well-known/security.txt kopieren.",
+        "Das Snippet in die lighttpd.conf (oder eine Datei in conf.d/) einfügen.",
+        "Mit lighttpd -t -f /etc/lighttpd/lighttpd.conf prüfen und den Dienst neu starten."
+      ]
+    },
+    "haproxy": {
+      "intro": "HAProxy ab 2.2 kann die Anfrage mit http-request return selbst beantworten – praktisch, wenn HAProxy die einzige aus dem Internet erreichbare Komponente ist.",
+      "steps": [
+        "security.txt nach /etc/haproxy/security.txt kopieren.",
+        "Die beiden http-request-Zeilen in Ihr HTTPS-Frontend einfügen.",
+        "Mit haproxy -c -f /etc/haproxy/haproxy.cfg prüfen und neu laden.",
+        "Wichtig: HAProxy liest die Datei beim Start – nach jeder Aktualisierung neu laden."
+      ]
+    },
+    "express": {
+      "intro": "Für Node.js-Anwendungen liefert eine Express-Route die Datei mit den richtigen Headern aus – unabhängig von einer Middleware für statische Dateien.",
+      "steps": [
+        "security.txt neben Ihre Server-Datei legen (oder den Pfad anpassen).",
+        "Beide Routen vor einem Catch-all- oder 404-Handler registrieren.",
+        "Die Anwendung neu ausrollen oder neu starten."
+      ]
+    },
+    "static": {
+      "intro": "Statische Hosting-Plattformen wie GitHub Pages, Netlify, Cloudflare Pages, Amazon S3 oder Azure Static Web Apps brauchen jeweils eine kleine Anpassung, damit der Ordner .well-known mit dem richtigen Content-Type veröffentlicht wird.",
+      "steps": [
+        "security.txt in den Ordner .well-known/ im veröffentlichten Verzeichnis legen.",
+        "Die plattformspezifische Einstellung aus der Anleitung unten übernehmen.",
+        "Veröffentlichen und das Ergebnis mit „Online prüfen“ testen."
+      ]
+    }
+  },
+  "checklist": {
+    "title": "Checkliste für die Veröffentlichung nach RFC 9116",
+    "items": [
+      { "title": "Nur über HTTPS", "text": "Die Datei über HTTPS mit gültigem Zertifikat ausliefern. Reines HTTP ist nicht konform." },
+      { "title": "text/plain; charset=utf-8", "text": "Der Content-Type muss text/plain sein; utf-8 ist die vorgeschriebene Kodierung." },
+      { "title": "Standardort", "text": "Unter /.well-known/security.txt veröffentlichen. Eine Umleitung vom alten Pfad /security.txt ist optional." },
+      { "title": "Passendes Canonical", "text": "Jede Canonical-URI sollte auf den tatsächlichen Veröffentlichungsort zeigen – sonst kann die Signatur anderswo wiederverwendet werden." },
+      { "title": "Ablauf unter einem Jahr", "text": "Expires weniger als ein Jahr in die Zukunft legen und 30 Tage vorher eine Kalender-Erinnerung setzen." },
+      { "title": "Öffentlicher Schlüssel erreichbar", "text": "Die Encryption-URL muss Ihren öffentlichen Schlüssel ausliefern – und nur den öffentlichen." },
+      { "title": "Privaten Schlüssel nie veröffentlichen", "text": "Privaten Schlüssel und Passphrase im Passwort-Manager oder HSM aufbewahren, niemals auf dem Webserver." },
+      { "title": "Nach jeder Änderung neu signieren", "text": "Wer eine signierte Datei bearbeitet, macht die Signatur ungültig. Hier ändern, erneut signieren, hochladen, prüfen." }
+    ]
+  }
+}

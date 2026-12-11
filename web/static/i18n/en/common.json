@@ -1,0 +1,93 @@
+{
+  "title": "security.txt Studio",
+  "skip": "Skip to content",
+  "workflow": "Workflow",
+  "nav": {
+    "editor": "Edit",
+    "sign": "Sign",
+    "verify": "Verify",
+    "online": "Check online",
+    "publish": "Publish"
+  },
+  "theme": "Switch between light and dark theme",
+  "help": "Help",
+  "close": "Close",
+  "required": "Required",
+  "optional": "Optional",
+  "copy": "Copy",
+  "copied": "Copied to clipboard",
+  "copyFailed": "The clipboard is not available.",
+  "download": "Download",
+  "cancel": "Cancel",
+  "remove": "Remove",
+  "language": "Language",
+  "fileTooLarge": "The file is too large (maximum {size} KB).",
+  "loading": "Loading…",
+  "openInEditor": "Open in editor",
+  "footer": {
+    "local": "Runs locally — keys and passphrases never leave this computer."
+  },
+  "status": {
+    "pass": "Passed",
+    "warn": "Warnings",
+    "fail": "Failed",
+    "info": "Info",
+    "error": "Errors",
+    "warning": "Warnings"
+  },
+  "errors": {
+    "noToken": "This page was opened without its session token. Close it and use the link printed by security-txt-editor in the terminal.",
+    "unreachable": "The editor backend is not reachable. Is security-txt-editor still running?"
+  },
+  "handbook": "Handbook",
+  "promo": {
+    "title": "Brought to you by sematicon AG",
+    "text": "Industrial IT security from Germany. Need support with vulnerability disclosure, OpenPGP keys or securing your products and infrastructure? Our experts are happy to help.",
+    "cta": "Visit sematicon.com",
+    "short": "Free & open source — made with care by sematicon AG, Industrial IT Security.",
+    "claim": "Industrial IT Security"
+  },
+  "about": {
+    "open": "About",
+    "version": "Version",
+    "lead": "An editor for security.txt files as defined in RFC 9116: create, sign, verify, check online and publish.",
+    "oss": {
+      "title": "Free and open-source software",
+      "text": "security.txt Studio is free and open-source software. It is published free of charge as a community contribution by sematicon AG. It is not sold, not part of a paid product or service, and no paid support, maintenance or warranty is offered for it. Questions, bug reports and contributions are welcome on GitHub and are handled on a best-effort basis."
+    },
+    "license": {
+      "title": "GNU General Public License, version 2",
+      "text": "This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; version 2 of the License only (GPL-2.0-only). You should have received a copy of the license with this program; it is shown below and included as LICENSE in every download.",
+      "full": "Show the full license text"
+    },
+    "warranty": {
+      "title": "No warranty",
+      "text": "This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. You remain responsible for checking the files you create and publish."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "text": "The program runs entirely on this computer. Keys, passphrases and documents never leave it. Network connections are made only when you start them yourself: an online check, loading from a URL or checking links. There is no telemetry and no tracking."
+    },
+    "security": {
+      "title": "Report a vulnerability",
+      "text": "Found a security problem in security.txt Studio itself? Please report it privately through GitHub security advisories, not in a public issue.",
+      "link": "Report a vulnerability on GitHub"
+    },
+    "components": "Third-party components",
+    "trademark": "sematicon and the sematicon logo are trademarks of sematicon AG and are not covered by the GPL.",
+    "source": "Source code",
+    "tabs": {
+      "program": "Program",
+      "company": "sematicon AG",
+      "gpl": "License (GPL)"
+    },
+    "company": {
+      "title": "About us",
+      "text": "sematicon AG is a company specializing in industrial IT security. Security vulnerabilities have to reach the right people quickly; security.txt is the simplest way to achieve that, and this tool makes it easy for every organization to provide one."
+    },
+    "maintainer": {
+      "title": "Publisher and maintainer",
+      "text": "security.txt Studio is developed, published and maintained by sematicon AG as free and open-source software. Contributions from the community are welcome."
+    }
+  }
+}
